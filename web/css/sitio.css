@@ -1,0 +1,91 @@
+/* Estilos del sitio. Una sola hoja: la página es corta y así se descarga de una vez. */
+:root { --noche:#0B0C0D; --ink:#F3F2EE; --mute:#A2A29C; --rail:#93C572; --vidrio:#86CDB0; --pigmento:#E0A040; --pad:56px; }
+* { box-sizing:border-box; margin:0; }
+html { background:var(--noche); }
+body { background:var(--noche); color:var(--ink); font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+a { color:inherit; text-decoration:none; }
+:focus-visible { outline:2px solid var(--ink); outline-offset:4px; border-radius:2px; }
+.solo-lector { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+.top { position:absolute; inset:0 0 auto 0; z-index:5; display:flex; justify-content:flex-end; padding:30px var(--pad); font-size:14px; }
+.top nav a { margin-left:32px; color:var(--mute); transition:color .2s; }
+.top nav a:hover { color:var(--ink); }
+
+/* ── Apertura ─────────────────────────────────────────── */
+.yo { position:relative; z-index:2; display:grid; grid-template-columns:minmax(0,1fr) clamp(300px,29vw,440px); column-gap:clamp(40px,5vw,88px);
+      padding:96px var(--pad) 24px; align-content:start; }
+h1 { grid-column:1; font-size:clamp(64px,11.6vw,184px); line-height:.86; letter-spacing:-.043em; font-weight:700; margin:0 0 0 -.055em; padding-top:.04em; }
+.retrato { grid-column:2; grid-row:1 / span 2; position:relative; aspect-ratio:4/5; margin-top:8px; overflow:hidden; background:#d8dde3; }
+.dice { grid-column:1; display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); column-gap:clamp(32px,4vw,64px); align-items:start; margin-top:clamp(36px,5vh,60px); }
+.hago { font-size:clamp(24px,2.3vw,34px); line-height:1.12; letter-spacing:-.022em; max-width:13em; }
+.carrera { font-size:17px; line-height:1.52; color:var(--mute); max-width:25em; padding-top:.3em; }
+.carrera b { color:var(--ink); font-weight:500; }
+
+/* ── Escenas: imagen fija debajo, 3D encima cuando está listo ── */
+.escena img, .escena canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+.escena img { object-fit:contain; transition:opacity .6s ease .6s; }
+.escena canvas { opacity:0; transition:opacity 1.2s ease; }
+.escena canvas.listo { opacity:1; }
+.escena:has(canvas.listo) img { opacity:0; }           /* RAIL es transparente: la imagen no puede quedar detrás */
+[data-escenas="fija"] .escena canvas, .escena.sin-3d canvas { display:none; }
+.retrato.escena img { object-fit:cover; }                /* la foto llena el marco */
+
+/* ── Proyectos: compactos, uno y medio por pantalla ────── */
+.proyecto { position:relative; display:flex; align-items:center; height:clamp(500px,62vh,620px); padding:0 var(--pad); }
+.proyecto .escena { position:absolute; }
+.texto { position:relative; z-index:1; width:min(34%, 460px); pointer-events:none; }
+.texto a { pointer-events:auto; }
+.proyecto.espejo { justify-content:flex-end; }
+h2 { font-size:clamp(42px,4.6vw,70px); line-height:.92; letter-spacing:-.045em; font-weight:700; margin-left:-.04em; }
+.lead { margin-top:20px; font-size:20px; line-height:1.38; letter-spacing:-.008em; }
+.como { margin-top:18px; font-size:16px; line-height:1.5; color:var(--mute); }
+.como b { color:var(--ink); font-weight:500; }
+.ir { display:inline-block; margin-top:22px; font-size:17px; font-weight:500; transition:transform .25s ease; }
+.ir:hover { transform:translateX(6px); }
+
+/* RAIL: la pieza sube un poco por encima de su sección y asoma bajo la apertura */
+#rail { margin-top:-20px; }
+#rail .escena { top:-130px; right:0; width:62%; height:calc(100% + 130px); }
+#rail .ir, #rail .marca { color:var(--rail); }
+/* Kurtenglass: espejo, la pieza a la izquierda */
+#kurtenglass .escena { top:-30px; left:0; width:60%; height:calc(100% + 30px); }
+#kurtenglass .ir, #kurtenglass .marca { color:var(--vidrio); }
+/* CSIC: la pieza a la derecha, como RAIL */
+#csic .escena { top:-30px; right:0; width:60%; height:calc(100% + 30px); }
+#csic .marca { color:var(--pigmento); }
+
+/* ── Lo que dicen las mascotas: cómo va su proyecto (datos/estado.json) ── */
+.bocadillo { position:absolute; left:0; top:0; z-index:3; max-width:min(23em, calc(100% - 24px)); padding:11px 15px 12px;
+             background:#F3F2EE; color:#121314; border-radius:16px; font-size:15px; line-height:1.36; letter-spacing:-.006em;
+             pointer-events:none; opacity:0; scale:.94; transform-origin:var(--cola,26px) 100%;
+             transition:opacity .2s ease, scale .24s cubic-bezier(.3,1.4,.5,1); box-shadow:0 10px 30px rgba(0,0,0,.35); }
+.bocadillo::after { content:""; position:absolute; bottom:-6px; left:calc(var(--cola,26px) - 7px); width:14px; height:14px;
+                    background:inherit; border-radius:0 0 3px 0; rotate:45deg; }
+.bocadillo.visible { opacity:1; scale:1; }
+.bocadillo p span { opacity:0; transition:opacity .18s ease; }
+.bocadillo.habla p span { opacity:1; }
+/* el porcentaje del proyecto, fijo encima de la silueta de la mascota terminada */
+.marca { position:absolute; left:0; top:0; z-index:3; pointer-events:none; font-size:15px; font-weight:500; letter-spacing:-.01em;
+         font-variant-numeric:tabular-nums; white-space:nowrap; }
+@media (prefers-reduced-motion: reduce) { .bocadillo, .bocadillo p span { transition:none; scale:1; } }
+
+/* ── Contacto (provisional: falta diseñarlo) ──────────── */
+.contacto { padding:140px var(--pad) 72px; }
+.contacto .correo { display:inline-block; font-size:clamp(30px,4.2vw,60px); line-height:1; letter-spacing:-.035em; font-weight:700; transition:color .2s; }
+.contacto .correo:hover { color:var(--mute); }
+.contacto nav { margin-top:28px; font-size:17px; color:var(--mute); }
+.contacto nav a { margin-right:32px; transition:color .2s; }
+.contacto nav a:hover { color:var(--ink); }
+
+@media (max-width:900px) {
+  :root { --pad:20px; }
+  .top { padding:20px; justify-content:flex-start; } .top nav a { margin:0 22px 0 0; }
+  .yo { grid-template-columns:1fr; padding-top:72px; min-height:0; row-gap:28px; }
+  .retrato { grid-column:1; grid-row:auto; width:62%; order:-1; }
+  .dice { grid-template-columns:1fr; row-gap:16px; margin-top:0; }
+  .proyecto, .proyecto.espejo { display:block; height:auto; padding:56px 20px 8px; }
+  .texto { width:auto; }
+  #rail { margin-top:0; }
+  .proyecto .escena, #rail .escena, #kurtenglass .escena, #csic .escena { position:relative; inset:auto; width:calc(100% + 40px); height:86vw; min-height:320px; margin:0 -20px; }
+  .contacto { padding-top:96px; }
+}

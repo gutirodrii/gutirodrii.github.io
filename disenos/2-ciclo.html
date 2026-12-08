@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diseño 2 · El ciclo — David Gutiérrez Rodríguez</title>
+<style>
+  :root { --bg:#FFFFFF; --ink:#0F1012; --mute:#70747B; --hair:#DCDEE2; --linea:#1F4FFF; }
+  * { box-sizing:border-box; margin:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--ink); font-family:"Avenir Next","Avenir","Helvetica Neue",Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  a:hover { color:var(--linea); }
+
+  .lienzo { position:relative; width:100%; max-width:1440px; margin:0 auto; }
+  .top { position:absolute; inset:0 0 auto 0; z-index:2; display:flex; justify-content:space-between; padding:28px 48px; font-size:13px; font-weight:500; color:var(--mute); }
+  .top nav a { color:var(--ink); margin-left:28px; }
+
+  /* ── Apertura: él y su modelo ───────────────── */
+  .yo { position:relative; height:100vh; min-height:780px; padding:96px 48px 0; }
+  h1 { font-size:clamp(44px,6.1vw,88px); line-height:1; letter-spacing:-.035em; font-weight:600; white-space:nowrap; margin-left:-.03em; }
+  .fila { display:grid; grid-template-columns:264px minmax(0,1fr); column-gap:56px; margin-top:44px; align-items:start; }
+  .retrato { width:264px; aspect-ratio:4/5; overflow:hidden; background:#eceef0; }
+  .retrato img { width:100%; height:100%; object-fit:cover; object-position:50% 18%; display:block; }
+  .hago { font-size:clamp(34px,4.2vw,60px); line-height:1.05; letter-spacing:-.034em; font-weight:500; max-width:15em; margin-top:-.12em; }
+  .hago em { font-style:normal; color:var(--linea); }
+  .carrera { font-size:17px; line-height:1.55; color:var(--mute); max-width:35em; margin-top:30px; }
+  .carrera b { color:var(--ink); font-weight:600; }
+
+  /* El modelo: una sola línea que sale de él y baja a los proyectos */
+  .modelo { position:absolute; left:0; right:0; bottom:0; height:calc(100% - 96px - 88px - 44px - 330px); min-height:200px; }
+  .modelo svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+  .nodo { position:absolute; transform:translateX(-50%); text-align:center; white-space:nowrap; font-size:15px; font-weight:600; }
+  .nodo small { display:block; font-size:12.5px; font-weight:500; color:var(--mute); margin-top:2px; }
+  .llave { position:absolute; font-size:11px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--linea); text-align:center; transform:translateX(-50%); }
+
+  /* ── Un proyecto = una vuelta al ciclo ──────── */
+  .vuelta { position:relative; height:100vh; min-height:780px; }
+  .vuelta > svg { position:absolute; inset:0; width:100%; height:100%; }
+  .indice { position:absolute; left:48px; top:40px; display:flex; gap:30px; list-style:none; padding:0; font-size:13px; font-weight:500; color:var(--mute); }
+  .indice li { display:flex; align-items:center; gap:8px; }
+  .indice li.aqui { color:var(--ink); font-weight:600; }
+  .indice svg { width:18px; height:18px; }
+  .centro { position:absolute; left:37.5%; top:27%; width:35%; }
+  .k { font-size:11px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--linea); }
+  h2 { font-size:clamp(40px,4.6vw,66px); line-height:.98; letter-spacing:-.035em; font-weight:600; margin:14px 0 18px -.03em; }
+  .lead { font-size:17.5px; line-height:1.5; color:#33363b; }
+  .sale { display:inline-block; margin-top:22px; font-size:15px; font-weight:600; border-bottom:2px solid var(--linea); padding-bottom:2px; }
+  .parada { position:absolute; width:210px; }
+  .parada dt { font-size:11px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--mute); }
+  .parada dt b { color:var(--linea); font-weight:600; margin-right:6px; }
+  .parada dd { margin-top:6px; font-size:15.5px; line-height:1.42; font-weight:500; }
+  .parada .falta { color:var(--mute); font-style:italic; font-weight:400; }
+  .cliente { position:absolute; left:48px; top:36%; width:230px; }
+  .cliente .ente { display:block; width:188px; color:var(--ink); }
+  .cliente p { margin-top:10px; font-size:13px; line-height:1.5; color:var(--mute); }
+  .cliente p b { display:block; color:var(--ink); font-weight:600; font-size:15.5px; }
+
+  @media (max-width:900px) {
+    .top { padding:20px; } .top .donde { display:none; }
+    .yo { height:auto; padding:84px 20px 40px; } h1 { white-space:normal; }
+    .fila { grid-template-columns:1fr; row-gap:22px; } .retrato { width:56%; } .hago { font-size:30px; margin-top:0; }
+    .modelo, .vuelta > svg { display:none; }
+    .vuelta { height:auto; padding:32px 20px 56px; }
+    .indice { position:static; flex-wrap:wrap; gap:12px 20px; margin-bottom:36px; }
+    .centro, .parada, .cliente { position:static; width:auto; margin-bottom:28px; }
+  }
+</style>
+</head>
+<body>
+<div class="lienzo">
+
+<header class="top">
+  <span class="donde">Sevilla · ES / EN</span>
+  <nav><a href="#">Contacto</a><a href="#">RAIL Consulting</a><a href="#">GitHub</a></nav>
+</header>
+
+<section class="yo">
+  <h1>David Gutiérrez Rodríguez</h1>
+
+  <div class="fila">
+    <div class="retrato"><img src="assets/david.jpg" alt="David Gutiérrez Rodríguez"></div>
+    <div>
+    <p class="hago">Construyo software que le <em>gana tiempo</em> a quien lo usa.</p>
+    <p class="carrera">Programo desde <b>2019</b>, cuando tenía <b>16 años</b> y aprendía por mi cuenta. Hoy soy <b>cofundador de RAIL Consulting</b>, investigador en la Universidad Loyola y estudiante de 3.º de Data &amp; Business Analytics.</p>
+    </div>
+  </div>
+
+  <!-- Coordenadas en un lienzo de 1440 de ancho; la línea sale del retrato y se va por abajo -->
+  <div class="modelo" id="modelo"></div>
+</section>
+
+<section class="vuelta" id="rail">
+  <svg id="lazo" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+  <ol class="indice" id="indice"></ol>
+
+  <div class="cliente">
+    <span class="ente" data-materia="rail" data-progreso="0.72"></span>
+    <p><b>En marcha</b>La figura es el proyecto: hecha de raíl, construida hasta donde ha llegado.</p>
+  </div>
+
+  <div class="centro">
+    <p class="k">Cofundador · Sevilla</p>
+    <h2>RAIL Consulting</h2>
+    <p class="lead">Consultora de ingeniería que estudia cómo trabaja una empresa, detecta dónde se pierde tiempo y lo recupera con inteligencia artificial, automatización y software a medida.</p>
+    <a class="sale" href="https://www.railconsulting.es">railconsulting.es ↗</a>
+  </div>
+
+  <dl>
+    <div class="parada" style="left:84.5%; top:26%"><dt><b>1</b>Decisiones</dt><dd>Estudiar el proceso de la empresa antes de construir nada.</dd></div>
+    <div class="parada" style="left:84.5%; top:52%"><dt><b>2</b>Producto</dt><dd>Automatizaciones, ERP y CRM a medida, integraciones y cuadros de mando.</dd></div>
+    <div class="parada" style="left:58%; top:81.5%"><dt><b>3</b>Tiempo ganado</dt><dd class="falta">Cifra por añadir.</dd></div>
+    <div class="parada" style="left:30%; top:81.5%"><dt><b>4</b>Evolución</dt><dd class="falta">Recorrido de la empresa, por escribir.</dd></div>
+  </dl>
+</section>
+
+</div>
+<script src="assets/mascotas.js"></script>
+<script>
+(function () {
+  const AZUL = '#1F4FFF';
+
+  /* 1 · El modelo en la apertura */
+  const caja = document.getElementById('modelo');
+  function modelo() {
+    const W = caja.clientWidth, H = caja.clientHeight;
+    const u = W / 1440, y = Math.round(H * 0.42), x0 = 180 * u, xf = 1180 * u, r = 26;
+    const nodos = [
+      { x: 400, t: 'Decisiones', s: 'qué se hace y qué no' },
+      { x: 600, t: 'Producto', s: 'lo que construyo' },
+      { x: 830, t: 'Tiempo ganado', s: 'la ganancia directa', win: true },
+      { x: 1040, t: 'Cliente', s: 'la ve en su evolución' }
+    ];
+    let svg = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
+      <path d="M${x0} 0V${y - r}a${r} ${r} 0 0 0 ${r} ${r}H${xf - r}a${r} ${r} 0 0 1 ${r} ${r}V${H}" fill="none" stroke="${AZUL}" stroke-width="2"/>
+      <circle cx="${x0}" cy="6" r="5" fill="${AZUL}"/>`;
+    let html = `<span class="nodo" style="left:${x0 + 16}px; top:14px; transform:none; text-align:left">Yo</span>`;
+    nodos.forEach(n => {
+      const x = n.x * u;
+      svg += n.win ? `<circle cx="${x}" cy="${y}" r="11" fill="${AZUL}"/>` : `<circle cx="${x}" cy="${y}" r="6.5" fill="#fff" stroke="${AZUL}" stroke-width="2"/>`;
+      html += `<span class="nodo" style="left:${x}px; top:${y + 24}px">${n.t}<small>${n.s}</small></span>`;
+    });
+    const l = (a, b, t) => {
+      svg += `<path d="M${a * u} ${y - 30}v-8H${b * u}v8" fill="none" stroke="${AZUL}" stroke-width="1"/>`;
+      html += `<span class="llave" style="left:${(a + b) / 2 * u}px; top:${y - 62}px">${t}</span>`;
+    };
+    l(360, 640, 'Cómo'); l(770, 890, 'Cuánto');
+    html += `<span class="nodo" style="left:${xf - 20}px; top:${H - 30}px; transform:translateX(-100%); text-align:right; font-size:12.5px; font-weight:500; color:#70747B">cada proyecto, una vuelta ↓</span>`;
+    caja.innerHTML = svg + '</svg>' + html;
+  }
+  modelo(); addEventListener('resize', modelo);
+
+  /* 2 · El lazo de RAIL: entra por arriba donde salió la línea; lo recorrido es sólido */
+  const PROGRESO = 0.72;
+  const X1 = 400, X2 = 1180, Y1 = 150, Y2 = 690, R = 70;
+  const d = `M${X2} 0V${Y2 - R}a${R} ${R} 0 0 1 -${R} ${R}H${X1 + R}a${R} ${R} 0 0 1 -${R} -${R}V${Y1 + R}a${R} ${R} 0 0 1 ${R} -${R}H${X2 - R - 40}`;
+  const paradas = [[X2, 268], [X2, 500], [880, Y2], [480, Y2]];
+  document.getElementById('lazo').innerHTML =
+    `<path d="${d}" fill="none" stroke="#B9C3EE" stroke-width="2" stroke-dasharray="7 7" vector-effect="non-scaling-stroke"/>
+     <path d="${d}" fill="none" stroke="${AZUL}" stroke-width="2.5" pathLength="100" stroke-dasharray="${PROGRESO * 100} 100" vector-effect="non-scaling-stroke"/>` +
+    paradas.map(p => `<ellipse cx="${p[0]}" cy="${p[1]}" rx="7" ry="7" fill="#fff" stroke="${AZUL}" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`).join('');
+
+  /* 3 · Índice: cada proyecto, un anillo cerrado hasta donde ha llegado (datos de ejemplo) */
+  const proyectos = [['RAIL Consulting', .72, 1], ['Kurtenglass', .85], ['CSIC', 1], ['Universidad Loyola', .35], ['Apps en Rust', .3], ['Hackathones', .08]];
+  document.getElementById('indice').innerHTML = proyectos.map(([n, p, aqui]) =>
+    `<li class="${aqui ? 'aqui' : ''}"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="#DCDEE2" stroke-width="2.5"/>
+      <circle cx="10" cy="10" r="7.5" fill="none" stroke="${aqui ? AZUL : '#0F1012'}" stroke-width="2.5" pathLength="100" stroke-dasharray="${p * 100} 100" transform="rotate(-90 10 10)"/></svg>${n}</li>`).join('');
+})();
+</script>
+</body>
+</html>

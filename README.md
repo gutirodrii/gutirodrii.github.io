@@ -1,0 +1,62 @@
+# Portfolio de David Gutiérrez
+
+Web personal. HTML, CSS y módulos JavaScript escritos a mano, sin framework ni paso de compilación: lo que hay en `web/` es exactamente lo que se publica.
+
+## Estructura
+
+```
+web/                  la web, tal cual se publica
+  index.html          página en español (el inglés irá en en/)
+  css/sitio.css
+  js/
+    principal.js      decide 3D o imagen fija y carga cada escena al acercarse a ella
+    escena.js         lo común a todas las escenas: renderer, texturas, puntero, bucle de dibujo
+    vivo.js           lee datos/estado.json: tamaño de la mascota, porcentaje y bocadillos
+    mundos/           una escena por sección (retrato, rail, kurtenglass, csic)
+  datos/estado.json   estado de cada proyecto; lo editan David o el asistente, nunca el diseño
+  assets/
+    escenas/          imagen fija de cada escena (la generan las herramientas)
+    mascotas/<id>/    mascota.glb y sus texturas horneadas en Blender
+    texturas/         materiales escaneados de Poly Haven (CC0)
+    retrato/          capas del retrato en relieve
+  vendor/three/       three.js r187
+disenos/              laboratorio: aquí se prueban las secciones nuevas antes de pasarlas a web/
+modelos/              scripts de Blender que generan las mascotas y el retrato
+herramientas/         servidor local y renderizado de las imágenes fijas
+```
+
+## Trabajar en local
+
+```sh
+cd herramientas
+npm install          # solo la primera vez (Playwright, usa el Chrome instalado)
+npm run servir       # http://127.0.0.1:8090
+```
+
+Parámetros útiles en la URL:
+
+- `?3d=0` fuerza las imágenes fijas, como las ve un móvil lento; `?3d=1` fuerza el 3D.
+- `?progreso=0.3` simula otro progreso en las mascotas.
+- `?quieto` congela el movimiento.
+
+## Escenas: 3D o imagen fija
+
+Cada escena empieza como imagen fija (`assets/escenas/<mundo>.jpg`). El 3D solo se descarga si el dispositivo lo aguanta: WebGL2, al menos 4 núcleos y 4 GB de memoria, sin ahorro de datos y con una conexión mejor que 3G. Además, cada escena se descarga solo cuando su sección está a menos de una pantalla de distancia.
+
+Cuando cambia una escena o el progreso de un proyecto, hay que regenerar las imágenes fijas:
+
+```sh
+cd herramientas && npm run servir      # en una terminal
+cd herramientas && npm run escenas     # en otra
+```
+
+## Pasar una sección del laboratorio a la web
+
+1. Copiar la mascota de `disenos/assets/mascota-<id>/` a `web/assets/mascotas/<id>/`, renombrando el `.glb` a `mascota.glb`.
+2. Convertir la escena de `disenos/<id>.js` en `web/js/mundos/<id>.js`: una función `export default async function iniciar(canvas)` que usa `escena.js` en vez de crear su propio renderer, cargadores y bucle.
+3. Añadir su `<section>` en `index.html`, su posición en `css/sitio.css` y su entrada en `datos/estado.json`.
+4. Generar su imagen fija con `npm run escenas`.
+
+## Publicar
+
+Todavía no se publica. El flujo `.github/workflows/publicar.yml` sube `web/` a GitHub Pages y por ahora solo se lanza a mano. Antes de usarlo hay que hacer público el repo y activar Pages.

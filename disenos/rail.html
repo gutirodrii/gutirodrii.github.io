@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>David Gutiérrez Rodríguez</title>
+<script type="importmap">{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
+<style>
+  :root { --noche:#0B0C0D; --ink:#F3F2EE; --mute:#A2A29C; --rail:#93C572; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--noche); color:var(--ink); font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  a { color:inherit; text-decoration:none; }
+
+  .top { position:absolute; inset:0 0 auto 0; z-index:3; display:flex; justify-content:space-between; padding:28px 48px; font-size:14px; }
+  .top span { color:var(--mute); }
+  .top nav a { margin-left:30px; transition:color .2s; }
+  .top nav a:hover { color:var(--rail); }
+
+  /* ── Apertura: él ───────────────────────────── */
+  .yo { position:relative; z-index:1; padding:104px 48px 84px; }
+  .cabeza { display:grid; grid-template-columns:minmax(0,1fr) 300px; column-gap:64px; align-items:start; }
+  h1 { font-size:clamp(54px,8.6vw,126px); line-height:.88; letter-spacing:-.042em; font-weight:700; margin-left:-.04em; }
+  .retrato { width:300px; aspect-ratio:4/5; overflow:hidden; }
+  .retrato img { width:100%; height:100%; object-fit:cover; object-position:50% 18%; filter:grayscale(1) contrast(1.06); display:block; }
+  .dice { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) 300px; column-gap:64px; margin-top:36px; }
+  .hago { font-size:30px; line-height:1.14; letter-spacing:-.018em; max-width:16em; }
+  .carrera { font-size:16.5px; line-height:1.5; color:var(--mute); max-width:27em; }
+  .carrera b { color:var(--ink); font-weight:500; }
+
+  /* ── RAIL: la pieza entera a la vista, el texto a su lado ── */
+  .rail { position:relative; min-height:92vh; display:flex; align-items:center; padding:0 48px 96px; }
+  /* la pieza sube un poco por encima de su sección: así asoma al final de la primera pantalla */
+  #pieza { position:absolute; top:-300px; right:0; width:64%; height:calc(100% + 300px); display:block; opacity:0; transition:opacity 1.2s ease; }
+  #pieza.listo { opacity:1; }
+  .texto { position:relative; z-index:1; width:min(33%, 470px); pointer-events:none; }
+  .texto a { pointer-events:auto; }
+  h2 { font-size:clamp(46px,5.6vw,84px); line-height:.9; letter-spacing:-.042em; font-weight:700; margin-left:-.04em; }
+  .lead { margin-top:24px; font-size:21px; line-height:1.38; letter-spacing:-.008em; }
+  .como { margin-top:26px; font-size:16.5px; line-height:1.5; color:var(--mute); }
+  .como b { color:var(--ink); font-weight:500; }
+  .ir { display:inline-block; margin-top:28px; font-size:18px; font-weight:500; color:var(--rail); transition:transform .25s ease; }
+  .ir:hover { transform:translateX(6px); }
+
+  @media (max-width:900px) {
+    .top { padding:20px; } .top span { display:none; }
+    .yo { padding:84px 20px 40px; min-height:0; }
+    .cabeza { grid-template-columns:1fr; row-gap:26px; } .retrato { width:54%; order:-1; }
+    .dice { grid-template-columns:1fr; row-gap:18px; margin-top:26px; } .hago { font-size:24px; }
+    .rail { display:block; padding:8px 20px 56px; min-height:0; }
+    .texto { width:auto; } .lead { font-size:19px; }
+    #pieza { position:relative; top:0; width:calc(100% + 40px); margin:0 -20px; height:86vw; min-height:340px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <span>Sevilla</span>
+  <nav><a href="#">Contacto</a><a href="https://www.railconsulting.es">RAIL Consulting</a><a href="#">GitHub</a></nav>
+</header>
+
+<section class="yo">
+  <div class="cabeza">
+    <h1>David<br>Gutiérrez<br>Rodríguez</h1>
+    <div class="retrato"><img src="assets/david.jpg" alt="David Gutiérrez Rodríguez"></div>
+  </div>
+  <div class="dice">
+    <p class="hago">Digitalizo procesos reales con software a medida.</p>
+    <p class="carrera">Programo desde <b>2019</b>, cuando tenía <b>16 años</b> y aprendía por mi cuenta. Hoy soy <b>cofundador de RAIL Consulting</b>, investigador en la Universidad Loyola y estudiante de 3.º de Data &amp; Business Analytics.</p>
+  </div>
+</section>
+
+<section class="rail" id="rail">
+  <canvas id="pieza" role="img" aria-label="Un tramo de vía en obra, con la mascota de RAIL junto a una palanca de cambio de agujas"></canvas>
+  <div class="texto">
+    <h2>RAIL Consulting</h2>
+    <p class="lead">La consultora de ingeniería que cofundé en Sevilla. Estudiamos cómo trabaja una empresa, encontramos dónde se le va el tiempo y se lo devolvemos.</p>
+    <p class="como"><b>Primero se estudia el proceso</b>, mirando cómo trabaja la empresa de verdad. <b>Después se construye lo que hace falta</b>: automatizaciones, inteligencia artificial, ERP y CRM a medida, integraciones y cuadros de mando.</p>
+    <a class="ir" href="https://www.railconsulting.es">Ver RAIL Consulting →</a>
+  </div>
+</section>
+
+<script type="module" src="rail.js"></script>
+</body>
+</html>

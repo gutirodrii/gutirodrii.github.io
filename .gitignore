@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+node_modules/
+
+# herramientas de sesiones de trabajo
+.playwright-mcp/
+.impeccable/
+
+# laboratorio: los assets pesados se regeneran con modelos/ y la copia publicada vive en web/assets/
+disenos/assets/
+disenos/vendor/
+disenos/capturas/

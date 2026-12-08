@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diseño 1 · Materia — David Gutiérrez Rodríguez</title>
+<style>
+  :root { --bg:#101211; --ink:#F1F2EE; --mute:#8D928C; --hair:#272B28; --rail:#93C572; }
+  * { box-sizing:border-box; margin:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--ink); font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  a:hover { text-decoration:underline; text-underline-offset:4px; }
+
+  .top { position:absolute; inset:0 0 auto 0; z-index:2; display:flex; justify-content:space-between; padding:28px 48px; font-size:13px; letter-spacing:.02em; color:var(--mute); }
+  .top nav a { color:var(--ink); margin-left:28px; }
+
+  /* ── Apertura: él ───────────────────────────── */
+  .yo { position:relative; min-height:100vh; display:flex; flex-direction:column; padding:100px 48px 0; }
+  .cabeza { display:grid; grid-template-columns:minmax(0,1fr) 330px; column-gap:64px; align-items:start; }
+  h1 { font-size:clamp(56px,9.3vw,136px); line-height:.88; letter-spacing:-.042em; font-weight:700; margin-left:-.04em; }
+  .retrato { width:330px; aspect-ratio:3/4; overflow:hidden; background:#1b1e1c; }
+  .retrato img { width:100%; height:100%; object-fit:cover; object-position:50% 20%; filter:grayscale(1) contrast(1.06); display:block; }
+  .dice { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 330px; column-gap:64px; margin-top:40px; }
+  .hago { font-size:31px; line-height:1.14; letter-spacing:-.018em; max-width:17em; }
+  .carrera { font-size:16px; line-height:1.5; color:var(--mute); max-width:27em; }
+  .carrera b { color:var(--ink); font-weight:500; }
+  .cifras { font-size:13px; line-height:1.9; color:var(--mute); }
+  .cifras b { color:var(--ink); font-weight:500; font-variant-numeric:tabular-nums; }
+
+  /* Lo que hay debajo: un estrato por mundo */
+  .estratos { list-style:none; margin:0 -48px 0; padding:0; }
+  .estratos li { margin-top:0; }
+  .estratos a { display:grid; grid-template-columns:292px 1fr; align-items:stretch; height:20px; }
+  .estratos a:hover { text-decoration:none; }
+  .estratos .n { display:flex; justify-content:space-between; align-items:center; padding:0 20px 0 48px; font-size:12px; letter-spacing:.03em; color:var(--mute); white-space:nowrap; }
+  .estratos .n b { color:var(--ink); font-weight:500; }
+  .estratos a:hover .n b { color:var(--rail); }
+  .estratos .m { display:block; }
+  .debajo { margin:auto 0 12px; padding-top:40px; font-size:12px; letter-spacing:.03em; color:var(--mute); }
+  .m-rail { background:
+      linear-gradient(#aab3b6,#aab3b6) 0 5px/100% 2px no-repeat,
+      linear-gradient(#aab3b6,#aab3b6) 0 13px/100% 2px no-repeat,
+      repeating-linear-gradient(90deg,#4b5246 0 9px,#191d1a 9px 27px); }
+  .m-vidrio { background:
+      repeating-linear-gradient(115deg,transparent 0 58px,rgba(255,255,255,.55) 58px 60px),
+      linear-gradient(90deg,#bfe4eb,#8fc9d6 60%,#b5dde6); }
+  .m-pigmento { background:repeating-linear-gradient(90deg,#2B3FA0 0 52px,#C8922A 52px 104px,#C7432B 104px 156px,#5F7F5A 156px 208px,#E7DEC8 208px 260px); }
+  .m-dato { background:radial-gradient(circle,#c3c6f5 1.5px,transparent 2px) 0 0/10px 10px #1b1c3d; }
+  .m-oxido { background:
+      radial-gradient(circle,#8A3A1C 1.2px,transparent 1.7px) 0 0/9px 7px,
+      radial-gradient(circle,#D67A42 1.2px,transparent 1.7px) 4px 3px/13px 9px, #B4532A; }
+  .m-arena { background:radial-gradient(circle,#B9A46D 1px,transparent 1.4px) 0 0/6px 6px #E3D6B2; }
+
+  /* ── Mundo: RAIL ────────────────────────────── */
+  .mundo { position:relative; min-height:100vh; overflow:hidden; background:#141815; }
+  .mundo .via { position:absolute; inset:0; width:100%; height:100%; color:#9aa39c; }
+  .texto { position:relative; z-index:1; width:min(600px,100%); padding:88px 0 72px 48px; }
+  .k { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--rail); }
+  h2 { font-size:clamp(48px,6.2vw,92px); line-height:.9; letter-spacing:-.04em; font-weight:700; margin:18px 0 26px -.04em; }
+  .lead { font-size:21px; line-height:1.38; letter-spacing:-.008em; max-width:25em; }
+  .ciclo { display:grid; grid-template-columns:1fr 1fr; gap:30px 44px; margin-top:52px; }
+  .ciclo dt { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--mute); padding-top:12px; border-top:1px solid #333a34; }
+  .ciclo dd { margin-top:9px; font-size:16px; line-height:1.42; }
+  .ciclo .falta { color:var(--mute); font-style:italic; }
+  .sale { display:inline-block; margin-top:48px; font-size:15px; border-bottom:1px solid var(--rail); padding-bottom:3px; }
+  .sale:hover { text-decoration:none; color:var(--rail); }
+  .estado { position:absolute; right:48px; top:88px; z-index:1; text-align:right; font-size:12px; letter-spacing:.03em; color:var(--mute); line-height:1.7; }
+  .estado b { color:var(--ink); font-weight:500; }
+  .estado i { display:inline-block; width:26px; border-top:2px solid #aab3b6; vertical-align:middle; margin-right:7px; }
+  .estado i.p { border-top:1.5px dashed #6b736c; }
+
+  @media (max-width:900px) {
+    .top { padding:20px; } .top .donde { display:none; }
+    .yo { padding:84px 20px 0; }
+    .cabeza { grid-template-columns:1fr; row-gap:28px; } .retrato { width:58%; order:-1; }
+    .dice { grid-template-columns:1fr; row-gap:20px; margin-top:28px; } .hago { font-size:25px; }
+    .estratos { margin:36px -20px 0; } .estratos a { grid-template-columns:190px 1fr; } .estratos .n { padding-left:20px; } .estratos .n span { display:none; }
+    .debajo { margin-top:36px; }
+    .texto { padding:64px 20px 380px; } .ciclo { grid-template-columns:1fr; }
+    .estado { right:20px; top:auto; bottom:20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <span class="donde">Sevilla · ES / EN</span>
+  <nav><a href="#">Contacto</a><a href="#">RAIL Consulting</a><a href="#">GitHub</a></nav>
+</header>
+
+<section class="yo">
+  <div class="cabeza">
+    <h1>David<br>Gutiérrez<br>Rodríguez</h1>
+    <div class="retrato"><img src="assets/david.jpg" alt="David Gutiérrez Rodríguez"></div>
+  </div>
+
+  <div class="dice">
+    <p class="hago">Digitalizo procesos reales con software a medida.</p>
+    <p class="carrera">Programo desde <b>2019</b>, cuando tenía <b>16 años</b> y aprendía por mi cuenta. Hoy soy <b>cofundador de RAIL Consulting</b>, investigador en la Universidad Loyola y estudiante de 3.º de Data &amp; Business Analytics.</p>
+    <p class="cifras"><b>7</b> años programando<br><b>68</b> repositorios<br><b>6</b> mundos debajo</p>
+  </div>
+
+  <p class="debajo">Debajo</p>
+  <ol class="estratos">
+    <li><a href="#rail"><span class="n"><b>RAIL Consulting</b><span>raíl</span></span><span class="m m-rail"></span></a></li>
+    <li><a href="#"><span class="n"><b>Kurtenglass</b><span>vidrio</span></span><span class="m m-vidrio"></span></a></li>
+    <li><a href="#"><span class="n"><b>CSIC</b><span>pigmento</span></span><span class="m m-pigmento"></span></a></li>
+    <li><a href="#"><span class="n"><b>Universidad Loyola</b><span>dato</span></span><span class="m m-dato"></span></a></li>
+    <li><a href="#"><span class="n"><b>Apps en Rust</b><span>óxido</span></span><span class="m m-oxido"></span></a></li>
+    <li><a href="#"><span class="n"><b>Hackathones</b><span>arena</span></span><span class="m m-arena"></span></a></li>
+  </ol>
+</section>
+
+<section class="mundo" id="rail">
+  <svg class="via" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"></svg>
+
+  <div class="texto">
+    <p class="k">Raíl · Cofundador · Sevilla</p>
+    <h2>RAIL Consulting</h2>
+    <p class="lead">Consultora de ingeniería que estudia cómo trabaja una empresa, detecta dónde se pierde tiempo y lo recupera con inteligencia artificial, automatización y software a medida.</p>
+
+    <dl class="ciclo">
+      <div><dt>Decisiones</dt><dd>Estudiar el proceso de la empresa antes de construir nada.</dd></div>
+      <div><dt>Producto</dt><dd>Automatizaciones, ERP y CRM a medida, integraciones y cuadros de mando.</dd></div>
+      <div><dt>Tiempo ganado</dt><dd class="falta">Cifra por añadir.</dd></div>
+      <div><dt>Evolución</dt><dd class="falta">Recorrido de la empresa, por escribir.</dd></div>
+    </dl>
+
+    <a class="sale" href="https://www.railconsulting.es">railconsulting.es ↗</a>
+  </div>
+
+  <p class="estado"><b>En marcha</b><br><i></i>vía tendida<br><i class="p"></i>por tender</p>
+</section>
+
+<script src="assets/mascotas.js"></script>
+<script>
+/* La vía en perspectiva. Lo tendido es sólido; lo que falta, a trazos.
+   La figura está en el frente de obra. */
+(function () {
+  const svg = document.querySelector('.via');
+  const PROGRESO = 0.72;                      // dato de estado del proyecto (ejemplo)
+  const VP = { x: 1010, y: 120 }, H = 900, CX = 1050, ANCHO = 330, N = 24;
+  const tramo = i => { const z = 1 + i * 0.22, y = VP.y + (H - VP.y) / z; return { z, y, cx: VP.x + (CX - VP.x) * (y - VP.y) / (H - VP.y) }; };
+  const k = Math.round(PROGRESO * 4);          // tramos tendidos de los que se ven de cerca
+  let out = '';
+  for (let i = N; i >= 0; i--) {
+    const t = tramo(i), w = ANCHO * 1.28 / t.z, h = 30 / Math.pow(t.z, 1.25);
+    const puesto = i <= k;
+    out += `<rect x="${t.cx - w}" y="${t.y - h / 2}" width="${w * 2}" height="${h}" ` +
+      (puesto ? `fill="#4c5547"` : `fill="none" stroke="#59615a" stroke-width="1" stroke-dasharray="4 4"`) + `/>`;
+  }
+  const f = tramo(k), fin = tramo(N + 6);
+  for (const s of [-1, 1]) {
+    const x0 = CX + s * ANCHO, xf = f.cx + s * ANCHO / f.z, xe = fin.cx + s * ANCHO / fin.z;
+    out += `<path d="M${x0} ${H}L${xf} ${f.y}" stroke="#aab3b6" stroke-width="7" />` +
+           `<path d="M${x0} ${H}L${xf} ${f.y}" stroke="#eef1f0" stroke-width="1.4" />` +
+           `<path d="M${xf} ${f.y}L${xe} ${fin.y}" stroke="#6b736c" stroke-width="1.4" stroke-dasharray="6 6" fill="none"/>`;
+  }
+  const e = window.ente('rail', PROGRESO), tam = 2 * ANCHO / f.z * 0.62;
+  out += `<svg x="${f.cx - tam / 2}" y="${f.y - tam * 0.955}" width="${tam}" height="${tam}" viewBox="${e.viewBox}" style="color:#dfe4df">${e.markup}</svg>`;
+  svg.innerHTML = out;
+})();
+</script>
+</body>
+</html>

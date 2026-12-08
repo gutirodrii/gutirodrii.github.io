@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diseño 3 · El taller — David Gutiérrez Rodríguez</title>
+<style>
+  :root { --bg:#DCDFDD; --ink:#131514; --mute:#555A57; --hair:#C2C6C3; --rail:#93C572; }
+  * { box-sizing:border-box; margin:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--ink); font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  .din { font-family:"DIN Condensed","DIN Alternate","Avenir Next Condensed","Arial Narrow",sans-serif; font-weight:700; text-transform:uppercase; }
+
+  .top { position:absolute; inset:0 0 auto 0; z-index:3; display:flex; justify-content:space-between; padding:28px 48px; font-size:13px; letter-spacing:.02em; color:var(--mute); }
+  .top nav a { color:var(--ink); margin-left:28px; }
+  .top nav a:hover { text-decoration:underline; text-underline-offset:4px; }
+
+  /* ── Apertura: él ───────────────────────────── */
+  .yo { position:relative; height:100vh; min-height:760px; overflow:hidden; padding:92px 48px 0; display:grid; grid-template-columns:minmax(0,1fr) 372px; column-gap:56px; align-content:start; }
+  h1 { font-size:clamp(92px,15vw,216px); line-height:.94; letter-spacing:-.004em; padding-top:.06em; }
+  .hago { margin-top:10px; font-size:29px; line-height:1.16; letter-spacing:-.018em; font-weight:500; max-width:26em; }
+  .lado { padding-top:12px; }
+  .retrato { width:100%; aspect-ratio:4/5; overflow:hidden; }
+  .retrato img { width:100%; height:100%; object-fit:cover; object-position:50% 16%; display:block; filter:grayscale(1) brightness(1.2) contrast(1.14); mix-blend-mode:multiply; }
+  .carrera { margin-top:20px; font-size:15px; line-height:1.5; color:var(--mute); }
+  .carrera b { color:var(--ink); font-weight:500; }
+
+  /* Lo construido asoma por el borde */
+  .asoman { position:absolute; left:48px; right:48px; bottom:0; height:62px; display:grid; grid-template-columns:repeat(6,1fr); }
+  .asoman a { display:block; position:relative; height:100%; }
+  .asoman .ente { position:absolute; left:0; top:0; width:132px; color:var(--ink); }
+  .asoman-rotulo { position:absolute; left:48px; bottom:78px; font-size:12px; letter-spacing:.03em; color:var(--mute); }
+
+  /* ── Lo construido: una fila, sin cajas ─────── */
+  .fila { position:relative; padding:96px 48px 0; }
+  .intro { display:grid; grid-template-columns:minmax(0,1fr) 372px; column-gap:56px; align-items:end; }
+  .intro h2 { font-size:clamp(56px,7.2vw,104px); line-height:.86; padding-top:.1em; }
+  .intro p { font-size:15px; line-height:1.5; color:var(--mute); padding-bottom:10px; }
+  .banco { margin-top:64px; display:grid; grid-template-columns:repeat(6,1fr); border-bottom:2px solid var(--ink); }
+  .banco a { display:block; }
+  .banco .ente { display:block; width:min(204px,90%); color:var(--ink); margin-bottom:-6px; transition:transform .25s ease; }
+  .banco a:hover .ente { transform:translateY(-6px); }
+  .rotulos { display:grid; grid-template-columns:repeat(6,1fr); padding:18px 0 56px; }
+  .rotulos div { padding-right:20px; }
+  .rotulos b { display:block; font-size:30px; line-height:1; padding-top:.12em; }
+  .rotulos span { display:block; margin-top:4px; font-size:14px; line-height:1.35; }
+  .rotulos i { display:block; margin-top:8px; font-style:normal; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); }
+  .rotulos .aqui b::after { content:" ↓"; }
+  .rotulos .aqui i { color:var(--ink); }
+  .marca { position:absolute; left:48px; bottom:0; width:calc((100% - 96px) / 6 - 20px); height:8px; background:var(--rail); }
+
+  /* ── Mundo: RAIL ────────────────────────────── */
+  .mundo { position:relative; height:100vh; min-height:760px; overflow:hidden; background:#161B17; color:#F0F2EC; display:grid; grid-template-columns:42% minmax(0,1fr); }
+  .figura { position:relative; }
+  .figura .ente { position:absolute; left:50%; bottom:calc(9% + 13px); width:min(430px,74%); transform:translateX(-46%); color:#DCE2DA; }
+  .via { position:absolute; left:0; right:0; bottom:9%; height:26px; }
+  .via .tendida, .via .falta { position:absolute; top:0; height:100%; }
+  .via .tendida { left:0; width:72%; background:
+      linear-gradient(#B4BDBF,#B4BDBF) 0 0/100% 6px no-repeat,
+      linear-gradient(#7C868A,#7C868A) 0 6px/100% 5px no-repeat,
+      repeating-linear-gradient(90deg,#515A4C 0 30px,transparent 30px 58px) 0 13px/100% 11px no-repeat; }
+  .via .falta { left:72%; right:0; border-top:1.5px dashed #6B746C; background:repeating-linear-gradient(90deg,#2A312B 0 30px,transparent 30px 58px) 0 13px/100% 11px no-repeat; }
+  .frente { position:absolute; left:72%; bottom:calc(9% + 34px); padding-left:12px; border-left:1px solid #6B746C; font-size:12px; letter-spacing:.03em; line-height:1.6; color:#8D958D; }
+  .frente b { display:block; color:#F0F2EC; font-weight:500; }
+  .texto { position:relative; padding:92px 48px 0 24px; max-width:720px; }
+  .k { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--rail); }
+  .mundo h2 { font-size:clamp(72px,9.4vw,136px); line-height:.84; padding-top:.14em; margin-top:10px; }
+  .lead { margin-top:18px; font-size:20px; line-height:1.4; max-width:27em; }
+  .ciclo { display:grid; grid-template-columns:1fr 1fr; gap:22px 40px; margin-top:38px; max-width:600px; }
+  .ciclo dt { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:#8D958D; padding-top:11px; border-top:1px solid #343B35; }
+  .ciclo dd { margin-top:8px; font-size:15.5px; line-height:1.42; }
+  .ciclo .porhacer { color:#8D958D; font-style:italic; }
+  .sale { display:inline-block; margin-top:30px; font-size:15px; border-bottom:1px solid var(--rail); padding-bottom:3px; }
+  .sale:hover { color:var(--rail); }
+
+  @media (max-width:900px) {
+    .top { padding:20px; } .top .donde { display:none; }
+    .yo { height:auto; grid-template-columns:1fr; padding:84px 20px 96px; } .lado { order:-1; width:60%; padding:0 0 20px; }
+    .hago { font-size:24px; } .asoman { left:20px; right:20px; grid-template-columns:repeat(3,1fr); } .asoman a:nth-child(n+4) { display:none; } .asoman-rotulo { left:20px; }
+    .fila { height:auto; padding:64px 20px 0; } .intro { grid-template-columns:1fr; row-gap:14px; }
+    .banco, .rotulos { grid-template-columns:repeat(3,1fr); row-gap:28px; } .banco { margin-top:40px; border:0; } .marca { display:none; }
+    .mundo { height:auto; grid-template-columns:1fr; } .figura { height:420px; } .texto { padding:8px 20px 64px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <span class="donde">Sevilla · ES / EN</span>
+  <nav><a href="#">Contacto</a><a href="#">RAIL Consulting</a><a href="#">GitHub</a></nav>
+</header>
+
+<section class="yo">
+  <div>
+    <h1 class="din">David<br>Gutiérrez<br>Rodríguez</h1>
+    <p class="hago">Digitalizo procesos reales con software a medida.</p>
+  </div>
+  <div class="lado">
+    <div class="retrato"><img src="assets/david.jpg" alt="David Gutiérrez Rodríguez"></div>
+    <p class="carrera">Programo desde <b>2019</b>, cuando tenía <b>16 años</b> y aprendía por mi cuenta. Hoy soy <b>cofundador de RAIL Consulting</b>, investigador en la Universidad Loyola y estudiante de 3.º de Data &amp; Business Analytics.</p>
+  </div>
+
+  <p class="asoman-rotulo">Debajo, lo construido</p>
+  <div class="asoman">
+    <a href="#construido"><span class="ente" data-materia="rail" data-progreso="0.72"></span></a>
+    <a href="#construido"><span class="ente" data-materia="vidrio" data-progreso="0.9"></span></a>
+    <a href="#construido"><span class="ente" data-materia="pigmento" data-progreso="1"></span></a>
+    <a href="#construido"><span class="ente" data-materia="dato" data-progreso="0.35"></span></a>
+    <a href="#construido"><span class="ente" data-materia="oxido" data-progreso="0.3"></span></a>
+    <a href="#construido"><span class="ente" data-materia="arena" data-progreso="0.08"></span></a>
+  </div>
+</section>
+
+<section class="fila" id="construido">
+  <div class="intro">
+    <h2 class="din">Lo construido</h2>
+    <p>Cada proyecto tiene una figura hecha de la materia de su mundo. Está construida hasta donde ha llegado el proyecto.</p>
+  </div>
+
+  <div class="banco">
+    <a href="#rail"><span class="ente" data-materia="rail" data-progreso="0.72"></span></a>
+    <a href="#"><span class="ente" data-materia="vidrio" data-progreso="0.9"></span></a>
+    <a href="#"><span class="ente" data-materia="pigmento" data-progreso="1"></span></a>
+    <a href="#"><span class="ente" data-materia="dato" data-progreso="0.35"></span></a>
+    <a href="#"><span class="ente" data-materia="oxido" data-progreso="0.3"></span></a>
+    <a href="#"><span class="ente" data-materia="arena" data-progreso="0.08"></span></a>
+  </div>
+  <div class="rotulos">
+    <div class="aqui"><b class="din">RAIL Consulting</b><span>Consultora que cofundé</span><i>Raíl · en marcha</i></div>
+    <div><b class="din">Kurtenglass</b><span>ERP a medida</span><i>Vidrio · en uso</i></div>
+    <div><b class="din">CSIC</b><span>Software, como freelance</span><i>Pigmento · terminado</i></div>
+    <div><b class="din">Universidad Loyola</b><span>Beca de investigación</span><i>Dato · desde oct. 2026</i></div>
+    <div><b class="din">Apps en Rust</b><span>Entorno propio, código abierto</span><i>Óxido · en construcción</i></div>
+    <div><b class="din">Hackathones</b><span>El primer grano de arena</span><i>Arena · empezando</i></div>
+  </div>
+  <span class="marca"></span>
+</section>
+
+<section class="mundo" id="rail">
+  <div class="figura">
+    <span class="ente" data-materia="rail" data-progreso="0.72"></span>
+  </div>
+  <div class="texto">
+    <p class="k">Raíl · Cofundador · Sevilla</p>
+    <h2 class="din">RAIL Consulting</h2>
+    <p class="lead">Consultora de ingeniería que estudia cómo trabaja una empresa, detecta dónde se pierde tiempo y lo recupera con inteligencia artificial, automatización y software a medida.</p>
+    <dl class="ciclo">
+      <div><dt>Decisiones</dt><dd>Estudiar el proceso de la empresa antes de construir nada.</dd></div>
+      <div><dt>Producto</dt><dd>Automatizaciones, ERP y CRM a medida, integraciones y cuadros de mando.</dd></div>
+      <div><dt>Tiempo ganado</dt><dd class="porhacer">Cifra por añadir.</dd></div>
+      <div><dt>Evolución</dt><dd class="porhacer">Recorrido de la empresa, por escribir.</dd></div>
+    </dl>
+    <a class="sale" href="https://www.railconsulting.es">railconsulting.es ↗</a>
+  </div>
+  <div class="via"><span class="tendida"></span><span class="falta"></span></div>
+  <p class="frente"><b>En marcha</b>hasta aquí, vía tendida</p>
+</section>
+
+<script src="assets/mascotas.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>David Gutiérrez</title>
+<script type="importmap">{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
+<style>
+  :root { --noche:#0B0C0D; --ink:#F3F2EE; --mute:#A2A29C; --rail:#93C572; --vidrio:#86CDB0; --pigmento:#E0A040; --datos:#7FA7E0; --aluminio:#E6EEF5; --pad:56px; }
+  * { box-sizing:border-box; margin:0; }
+  html { background:var(--noche); }
+  body { background:var(--noche); color:var(--ink); font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  a { color:inherit; text-decoration:none; }
+
+  .top { position:absolute; inset:0 0 auto 0; z-index:5; display:flex; justify-content:flex-end; padding:30px var(--pad); font-size:14px; }
+  .top nav a { margin-left:32px; color:var(--mute); transition:color .2s; }
+  .top nav a:hover { color:var(--ink); }
+
+  /* ── Apertura ─────────────────────────────────────────── */
+  .yo { position:relative; z-index:2; display:grid; grid-template-columns:minmax(0,1fr) clamp(300px,29vw,440px); column-gap:clamp(40px,5vw,88px);
+        padding:96px var(--pad) 24px; align-content:start; }
+  h1 { grid-column:1; font-size:clamp(64px,11.6vw,184px); line-height:.86; letter-spacing:-.043em; font-weight:700; margin:0 0 0 -.055em; padding-top:.04em; }
+  .retrato { grid-column:2; grid-row:1 / span 2; position:relative; aspect-ratio:4/5; margin-top:8px; overflow:hidden; background:#d8dde3; }
+  .retrato img, .retrato canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .retrato img { object-fit:cover; }
+  .retrato canvas { opacity:0; transition:opacity .9s ease; }
+  .retrato canvas.listo { opacity:1; }
+  .dice { grid-column:1; display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); column-gap:clamp(32px,4vw,64px); align-items:start; margin-top:clamp(36px,5vh,60px); }
+  .hago { font-size:clamp(24px,2.3vw,34px); line-height:1.12; letter-spacing:-.022em; max-width:13em; }
+  .carrera { font-size:17px; line-height:1.52; color:var(--mute); max-width:25em; padding-top:.3em; }
+  .carrera b { color:var(--ink); font-weight:500; }
+
+  /* ── Proyectos: compactos, uno y medio por pantalla ────── */
+  .proyecto { position:relative; display:flex; align-items:center; height:clamp(500px,62vh,620px); padding:0 var(--pad); }
+  .proyecto canvas { position:absolute; display:block; opacity:0; transition:opacity 1.2s ease; }
+  .proyecto canvas.listo { opacity:1; }
+  .texto { position:relative; z-index:1; width:min(34%, 460px); pointer-events:none; }
+  .texto a { pointer-events:auto; }
+  .proyecto.espejo { justify-content:flex-end; }
+  h2 { font-size:clamp(42px,4.6vw,70px); line-height:.92; letter-spacing:-.045em; font-weight:700; margin-left:-.04em; }
+  .lead { margin-top:20px; font-size:20px; line-height:1.38; letter-spacing:-.008em; }
+  .como { margin-top:18px; font-size:16px; line-height:1.5; color:var(--mute); }
+  .como b { color:var(--ink); font-weight:500; }
+  .ir { display:inline-block; margin-top:22px; font-size:17px; font-weight:500; transition:transform .25s ease; }
+  .ir:hover { transform:translateX(6px); }
+
+  /* RAIL: la pieza sube un poco por encima de su sección y asoma bajo la apertura */
+  #rail { margin-top:-20px; }
+  #pieza { top:-130px; right:0; width:62%; height:calc(100% + 130px); }
+  #rail .ir { color:var(--rail); }
+  /* Kurtenglass: espejo, la pieza a la izquierda */
+  #vidrio { top:-30px; left:0; width:60%; height:calc(100% + 30px); }
+  #kurtenglass .ir { color:var(--vidrio); }
+  /* CSIC: la pieza a la derecha, como RAIL */
+  #pigmento { top:-30px; right:0; width:60%; height:calc(100% + 30px); }
+  /* Loyola: espejo otra vez */
+  #datos { top:-30px; left:0; width:60%; height:calc(100% + 30px); }
+  /* Apps en Rust: la pieza a la derecha */
+  #aluminio { top:-30px; right:0; width:60%; height:calc(100% + 30px); }
+
+  /* ── Lo que dicen las mascotas: cómo va su proyecto (estado.json) ── */
+  .bocadillo { position:absolute; left:0; top:0; z-index:3; max-width:min(23em, calc(100% - 24px)); padding:11px 15px 12px;
+               background:#F3F2EE; color:#121314; border-radius:16px; font-size:15px; line-height:1.36; letter-spacing:-.006em;
+               pointer-events:none; opacity:0; scale:.94; transform-origin:var(--cola,26px) 100%;
+               transition:opacity .2s ease, scale .24s cubic-bezier(.3,1.4,.5,1); box-shadow:0 10px 30px rgba(0,0,0,.35); }
+  .bocadillo::after { content:""; position:absolute; bottom:-6px; left:calc(var(--cola,26px) - 7px); width:14px; height:14px;
+                      background:inherit; border-radius:0 0 3px 0; rotate:45deg; }
+  .bocadillo.visible { opacity:1; scale:1; }
+  .bocadillo p span { opacity:0; transition:opacity .18s ease; }
+  .bocadillo.habla p span { opacity:1; }
+  /* el porcentaje del proyecto, fijo encima de la silueta de la mascota terminada */
+  .marca { position:absolute; left:0; top:0; z-index:3; pointer-events:none; font-size:15px; font-weight:500; letter-spacing:-.01em;
+           font-variant-numeric:tabular-nums; color:var(--vidrio); white-space:nowrap; }
+  #rail .marca { color:var(--rail); }
+  #csic .marca { color:var(--pigmento); }
+  #loyola .marca { color:var(--datos); }
+  #rust .marca { color:var(--aluminio); }
+  .solo-lector { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  @media (prefers-reduced-motion: reduce) { .bocadillo, .bocadillo p span { transition:none; scale:1; } }
+
+  .pie { padding:120px var(--pad) 72px; color:var(--mute); font-size:15px; }
+
+  @media (max-width:900px) {
+    :root { --pad:20px; }
+    .top { padding:20px; justify-content:flex-start; } .top nav a { margin:0 22px 0 0; }
+    .yo { grid-template-columns:1fr; padding-top:72px; min-height:0; row-gap:28px; }
+    .retrato { grid-column:1; grid-row:auto; width:62%; order:-1; }
+    .dice { grid-template-columns:1fr; row-gap:16px; margin-top:0; }
+    .proyecto, .proyecto.espejo { display:block; height:auto; padding:56px 20px 8px; }
+    .texto { width:auto; }
+    .proyecto canvas { position:relative; inset:auto; width:calc(100% + 40px); height:86vw; min-height:320px; margin:0 -20px; }
+    #rail { margin-top:0; }
+    #pieza, #vidrio, #pigmento, #datos, #aluminio { position:relative; top:auto; left:auto; right:auto; width:calc(100% + 40px); height:86vw; margin:0 -20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <nav><a href="#">Contacto</a><a href="https://www.railconsulting.es">RAIL Consulting</a><a href="#">GitHub</a></nav>
+</header>
+
+<section class="yo">
+  <h1>David<br>Gutiérrez</h1>
+  <div class="retrato">
+    <img src="assets/david.jpg" alt="David Gutiérrez">
+    <canvas id="retrato" aria-hidden="true"></canvas>
+  </div>
+  <div class="dice">
+    <p class="hago">Digitalizo procesos reales con software a medida.</p>
+    <p class="carrera">Programo desde <b>2019</b>, cuando tenía <b>16 años</b> y aprendía por mi cuenta. Hoy soy <b>cofundador de RAIL Consulting</b>, investigador en la Universidad Loyola y estudiante de 3.º de Data &amp; Business Analytics, en Sevilla.</p>
+  </div>
+</section>
+
+<section class="proyecto" id="rail">
+  <canvas id="pieza" role="img" aria-label="Un tramo de vía en obra, con la mascota de RAIL junto a una palanca de cambio de agujas"></canvas>
+  <div class="texto">
+    <h2>RAIL Consulting</h2>
+    <p class="lead">La consultora de ingeniería que cofundé en Sevilla. Estudiamos cómo trabaja una empresa, encontramos dónde se le va el tiempo y se lo devolvemos.</p>
+    <p class="como"><b>Primero se estudia el proceso</b>, mirando cómo trabaja la empresa de verdad. <b>Después se construye lo que hace falta</b>: automatizaciones, inteligencia artificial, ERP y CRM a medida, integraciones y cuadros de mando.</p>
+    <a class="ir" href="https://www.railconsulting.es">Ver RAIL Consulting →</a>
+  </div>
+</section>
+
+<section class="proyecto espejo" id="kurtenglass">
+  <canvas id="vidrio" role="img" aria-label="Un paquete de hojas de vidrio en su caballete de acero, sobre un trozo de suelo de nave"></canvas>
+  <div class="texto">
+    <h2>Kurtenglass</h2>
+    <p class="lead">El ERP a medida de un fabricante de cerramientos de cristal. Todo el taller en un solo sistema, del primer presupuesto a la instalación.</p>
+    <p class="como"><b>Cada pedido, de punta a punta</b>: mediciones, hojas de corte, lacado, compras, stock, albaranes y montaje, sin hojas de cálculo sueltas entre medias.</p>
+  </div>
+</section>
+
+<section class="proyecto" id="csic">
+  <canvas id="pigmento" role="img" aria-label="Una poyata de laboratorio alicatada con una cubeta de cromatografía, donde el disolvente sube por una placa y separa tres pigmentos, y la mascota del CSIC al lado"></canvas>
+  <div class="texto">
+    <h2>CSIC</h2>
+    <p class="lead">La web del Grupo de Química y Bioquímica de Pigmentos, en el Instituto de la Grasa. Su investigación, su equipo y sus publicaciones, en español y en inglés.</p>
+    <p class="como"><b>El grupo publica por su cuenta</b>: miembros, publicaciones y noticias se editan en un gestor de contenidos, y la web los muestra al momento.</p>
+  </div>
+</section>
+
+<section class="proyecto espejo" id="loyola">
+  <canvas id="datos" role="img" aria-label="Una mesa de madera con una hoja de papel milimetrado donde hay una nube de puntos y su recta, un taco de papel continuo, y la mascota de la Universidad Loyola"></canvas>
+  <div class="texto">
+    <h2>Universidad Loyola</h2>
+    <p class="lead">Investigo con una beca en la Universidad Loyola, a la vez que curso 3.º de Data &amp; Business Analytics.</p>
+  </div>
+</section>
+
+<section class="proyecto" id="rust">
+  <canvas id="aluminio" role="img" aria-label="Un trozo de mesa de fresadora de aluminio con las mascotas de gutishell y gutifinder, cada una con una mordaza que sujeta un bloque a medio planear"></canvas>
+  <div class="texto">
+    <h2>Apps en Rust</h2>
+    <p class="lead">Las herramientas de escritorio que me hago para macOS, escritas en Rust.</p>
+    <p class="como"><b>gutishell</b>, una terminal pensada para trabajar con agentes de código. Dibuja con Metal, sin Electron ni WebView, y ocupa unos 60&nbsp;MB de memoria a pantalla completa. <b>gutifinder</b>, un explorador de archivos que dibuja en un grafo dónde se va el espacio de cada carpeta.</p>
+  </div>
+</section>
+
+<footer class="pie">Los hackathons siguen debajo.</footer>
+
+<script type="module" src="retrato.js"></script>
+<script type="module" src="rail.js"></script>
+<script type="module" src="kurtenglass.js"></script>
+<script type="module" src="csic.js"></script>
+<script type="module" src="loyola.js"></script>
+<script type="module" src="rust.js"></script>
+</body>
+</html>

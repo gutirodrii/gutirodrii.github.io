@@ -1,0 +1,104 @@
+{
+  "_nota": "Estado de cada proyecto. 'progreso' va de 0 a 1: 1 es una versión estable y final en producción con la que solo queda mantenimiento mensual. La mascota mide según el progreso y la escena muestra lo que falta como silueta. En 'dice', {p} se cambia por el porcentaje. 'borrador': true hasta que David lo confirme.",
+  "actualizado": "2026-12-08",
+  "rail": {
+    "estado": "entera",
+    "progreso": 1,
+    "borrador": true,
+    "dice": [
+      {
+        "t": "Antes de construir nada, estudiamos cómo trabaja la empresa.",
+        "fuente": "método, texto de la sección"
+      },
+      {
+        "t": "Después construimos solo lo que hace falta.",
+        "fuente": "método, texto de la sección"
+      }
+    ]
+  },
+  "kurtenglass": {
+    "estado": "en-uso",
+    "progreso": 0.77,
+    "borrador": true,
+    "_progreso": "Media de las áreas del ERP. Cada área vale 1 si está estable (en producción y sin cambios en 30 días), 0,8 si está en producción pero aún cambia, 0,5 si está hecha y entrando en producción, 0 si falta. Fuente: historial de MVP2-kurtenglass y gutiline.",
+    "areas": {
+      "ventas y presupuestos": 0.8,
+      "calculadoras": 0.8,
+      "expedientes y cobros": 0.8,
+      "compras": 0.8,
+      "almacén y materiales": 0.8,
+      "taller: cortes y lacado": 0.8,
+      "programación": 0.8,
+      "obra: partes e informes": 0.8,
+      "dirección: costes": 0.8,
+      "intranet y jornada": 0.5
+    },
+    "dice": [
+      {
+        "t": "En producción desde marzo. Ahora se está asentando.",
+        "fuente": "kurtenglass-erp 2026-03-09; MVP2-kurtenglass, servidor en producción el 2026-03-24"
+      },
+      {
+        "t": "Al 100 %, versión final estable y solo mantenimiento mensual.",
+        "fuente": "definición de progreso"
+      }
+    ]
+  },
+  "csic": {
+    "estado": "en-obra",
+    "progreso": 0.47,
+    "borrador": true,
+    "_progreso": "Mismo criterio que Kurtenglass, por partes de la web: 1 estable en producción, 0,8 en producción pero aún cambia, 0,5 hecha y en el servidor sin abrir al público, 0 si falta. La web está subida a su servidor (GUT-126) pero el dominio aún enseña 'Web en construcción' (comprobado el 2026-12-08). Proyectos va a 0,25 porque falta conectarla al gestor (GUT-145).",
+    "areas": {
+      "inicio": 0.5,
+      "equipo": 0.5,
+      "publicaciones": 0.5,
+      "noticias": 0.5,
+      "colaboración": 0.5,
+      "contacto": 0.5,
+      "gestor de contenidos": 0.5,
+      "proyectos": 0.25
+    },
+    "dice": [
+      {
+        "t": "La web nueva ya está en su servidor. Falta abrirla al público.",
+        "fuente": "csic-web gutiline: GUT-126 hecho, GUT-127 pendiente; www.pigmentos.csic.es muestra 'Web en construcción' el 2026-12-08"
+      },
+      {
+        "t": "Al 100 %, versión final estable y solo mantenimiento mensual.",
+        "fuente": "definición de progreso"
+      }
+    ]
+  },
+  "loyola": {
+    "estado": "pendiente",
+    "borrador": true,
+    "_progreso": "Sin dato todavía: falta saber de qué es la investigación, qué cuenta como 100 % y de dónde leer cómo va. Sin 'progreso' ni 'dice', la mascota se ve entera y no dice nada.",
+    "dice": []
+  },
+  "gutishell": {
+    "estado": "en-obra",
+    "progreso": 0.5,
+    "borrador": true,
+    "_progreso": "Para una app propia, 'producción' es una versión publicada que otros puedan instalar. Mismo criterio que el resto: 0,5 hecha y en uso pero sin publicar. gutishell funciona y está instalada (~/Applications/Gutishell.app), con sus 13 issues cerrados, pero el repo no tiene remoto: no está publicada. Último cambio el 2026-11-24.",
+    "dice": [
+      {
+        "t": "Ya funciona. Falta publicarla.",
+        "fuente": "gutishell: Gutishell.app instalada en ~/Applications; repo sin remoto; gl: 13 de 13 issues hechos"
+      }
+    ],
+    "_dice": "Una frase por app: en la sección de Rust hablan por turnos."
+  },
+  "gutifinder": {
+    "estado": "en-obra",
+    "progreso": 0.29,
+    "borrador": true,
+    "_progreso": "Por fases del producto (1 a 6; la 0 fue un laboratorio). 0,5 si está hecha y en uso sin publicar, 0,25 en curso, 0 si falta. Fases 1, 2 y 3 hechas (navegador y operaciones, búsqueda, grafo de carpetas); la 4 (organizar con IA) en curso; 5 (almacenamiento) y 6 (paridad con Finder) por hacer. Sin publicar: repo privado y sin releases. Fuente: README y gutiline de gutifinder, 2026-12-09.",
+    "dice": [
+      {
+        "t": "Tres de sus seis fases están hechas. Va por la cuarta.",
+        "fuente": "gutifinder gutiline: GF-5 (fase 4) en curso, GF-6 y GF-7 por hacer; README: fase 3 hecha"
+      }
+    ]
+  }
+}
