@@ -49,7 +49,10 @@ export function silueta(raiz, mat, { cajas = false } = {}) {
 const ENTRA = 0.24, SALE = 0.2, HUECO = 1.4, DESCANSO = 7;   // segundos
 const POR_PALABRA = reducido ? 0 : 0.055;
 
-export function crearVoz({ id, canvas, lado = 'derecha', alto = 18 }) {
+// Varias mascotas en una misma sección hablan por turnos, una frase cada una: crearTurno() y se pasa a cada crearVoz.
+export const crearTurno = () => ({ voces: [], i: 0, ocupado: null, hasta: 0 });
+
+export function crearVoz({ id, canvas, lado = 'derecha', alto = 18, turno = null }) {
   const seccion = canvas.parentElement;
   const el = document.createElement('div');
   el.className = 'bocadillo ' + lado;
@@ -69,6 +72,8 @@ export function crearVoz({ id, canvas, lado = 'derecha', alto = 18 }) {
   seccion.append(leido);
 
   let frases = [], i = -1, info = null;
+  const yo = { tiene: () => frases.length > 0 };
+  turno?.voces.push(yo);
   const forzado = params.get('progreso');   // ?progreso=0.2: vista previa
   leerEstado(id).then(p => { if (!p) return; info = p;
     if (forzado != null) p = { ...p, progreso: Number(forzado) };
@@ -79,7 +84,7 @@ export function crearVoz({ id, canvas, lado = 'derecha', alto = 18 }) {
   let activa = false, fase = 'pausa', reloj = 1.1, dura = 0, hablando = 0, siguiente = false;
   new IntersectionObserver(([e]) => {
     activa = e.intersectionRatio >= 0.5;
-    if (!activa && fase !== 'pausa') { el.classList.remove('visible', 'habla'); fase = 'pausa'; reloj = 0.6; }
+    if (!activa && fase !== 'pausa') { el.classList.remove('visible', 'habla'); fase = 'pausa'; reloj = 0.6; if (turno?.ocupado === yo) turno.ocupado = null; }
   }, { threshold: [0, 0.5] }).observe(seccion);
 
   function poner(frase) {
@@ -120,12 +125,16 @@ export function crearVoz({ id, canvas, lado = 'derecha', alto = 18 }) {
     }
     if (!activa) return 0;
     reloj -= dt;
-    if (fase === 'pausa' && reloj <= 0) empezar();
+    if (fase === 'pausa' && reloj <= 0) { if (meToca()) { if (turno) turno.ocupado = yo; empezar(); } else reloj = 0.25; }
     else if (fase === 'entra' && reloj <= 0) { fase = 'dice'; reloj = dura; }
     else if (fase === 'dice' && (reloj <= 0 || siguiente)) { el.classList.remove('visible'); fase = 'sale'; reloj = SALE; }
     else if (fase === 'sale' && reloj <= 0) {
       fase = 'pausa';
-      reloj = siguiente ? 0 : (i === frases.length - 1 ? DESCANSO : HUECO);
+      if (turno) {
+        turno.ocupado = null; turno.i++;
+        turno.hasta = performance.now() + (siguiente ? 0 : turno.i % turno.voces.length ? HUECO : DESCANSO) * 1000;
+        reloj = 0.25;
+      } else reloj = siguiente ? 0 : (i === frases.length - 1 ? DESCANSO : HUECO);
       siguiente = false;
     }
     // cuánto está "hablando": sube al empezar la frase y se apaga cuando han salido todas las palabras
@@ -133,7 +142,17 @@ export function crearVoz({ id, canvas, lado = 'derecha', alto = 18 }) {
     return t < hablando ? Math.min(1, t / 0.12) : Math.max(0, 1 - (t - hablando) / 0.3);
   }
 
+  // con turno: habla quien toca, saltando a las mascotas que no tienen nada que decir
+  function meToca() {
+    if (!turno) return true;
+    if (turno.ocupado || performance.now() < turno.hasta) return false;
+    const n = turno.voces.length;
+    for (let k = 0; k < n && !turno.voces[turno.i % n].tiene(); k++) turno.i++;
+    return turno.voces[turno.i % n] === yo;
+  }
+
   function decir() {
+    if (turno && fase === 'pausa') { turno.i = turno.voces.indexOf(yo); turno.hasta = 0; }
     if (fase === 'pausa') { reloj = 0; }
     else if (fase === 'dice' || fase === 'entra') siguiente = true;
   }

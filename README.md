@@ -12,10 +12,10 @@ web/                  la web, tal cual se publica
     principal.js      decide 3D o imagen fija y carga cada escena al acercarse a ella
     escena.js         lo común a todas las escenas: renderer, texturas, puntero, bucle de dibujo
     vivo.js           lee datos/estado.json: tamaño de la mascota, porcentaje y bocadillos
-    mundos/           una escena por sección (retrato, rail, kurtenglass, csic)
+    mundos/           una escena por mundo (retrato, rail, kurtenglass, csic, rust)
   datos/estado.json   estado de cada proyecto; lo editan David o el asistente, nunca el diseño
   assets/
-    escenas/          imagen fija de cada escena (la generan las herramientas)
+    escenas/          imagen fija de cada escena, de escritorio y de móvil (la generan las herramientas)
     mascotas/<id>/    mascota.glb y sus texturas horneadas en Blender
     texturas/         materiales escaneados de Poly Haven (CC0)
     retrato/          capas del retrato en relieve
@@ -38,6 +38,17 @@ Parámetros útiles en la URL:
 - `?3d=0` fuerza las imágenes fijas, como las ve un móvil lento; `?3d=1` fuerza el 3D.
 - `?progreso=0.3` simula otro progreso en las mascotas.
 - `?quieto` congela el movimiento.
+
+## Zonas de la página
+
+Cada tipo de cosa tiene su formato, y no van todas en el mismo molde:
+
+- **Apertura**: tú, con el retrato en relieve.
+- **RAIL Consulting**: tu empresa. Una pieza 3D grande con el texto encima.
+- **Clientes**: los mundos de cada cliente, de dos en dos, con el texto debajo. La mascota representa al cliente y crece con su proyecto.
+- **Trayectoria**: trabajo y estudios. Solo texto, sin escenas ni mascotas.
+- **Código abierto**: un único banco de trabajo con todas las apps en Rust, cada una en su punto.
+- **Hackathons**: una línea por entrada.
 
 ## Escenas: 3D o imagen fija
 

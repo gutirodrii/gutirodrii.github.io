@@ -69,5 +69,54 @@
         "fuente": "definición de progreso"
       }
     ]
+  },
+  "gutishell": {
+    "estado": "en-obra",
+    "progreso": 0.5,
+    "borrador": true,
+    "_progreso": "Para una app propia, 'producción' es una versión publicada que otros puedan instalar. Mismo criterio que el resto: 0,5 hecha y en uso pero sin publicar. gutishell funciona y está instalada (~/Applications/Gutishell.app), con sus 13 issues cerrados, pero el repo no tiene remoto: no está publicada. Último cambio el 2026-11-24.",
+    "dice": [
+      {
+        "t": "Ya funciona. Falta publicarla.",
+        "fuente": "gutishell: Gutishell.app instalada en ~/Applications; repo sin remoto; gl: 13 de 13 issues hechos"
+      }
+    ],
+    "_dice": "Una frase por app: en la sección de Rust hablan por turnos."
+  },
+  "gutifinder": {
+    "estado": "en-obra",
+    "progreso": 0.29,
+    "borrador": true,
+    "_progreso": "Por fases del producto (1 a 6; la 0 fue un laboratorio). 0,5 si está hecha y en uso sin publicar, 0,25 en curso, 0 si falta. Fases 1, 2 y 3 hechas (navegador y operaciones, búsqueda, grafo de carpetas); la 4 (organizar con IA) en curso; 5 (almacenamiento) y 6 (paridad con Finder) por hacer. Sin publicar: repo privado y sin releases. Fuente: README y gutiline de gutifinder, 2026-12-09.",
+    "dice": [
+      {
+        "t": "Tres de sus seis fases están hechas. Va por la cuarta.",
+        "fuente": "gutifinder gutiline: GF-5 (fase 4) en curso, GF-6 y GF-7 por hacer; README: fase 3 hecha"
+      }
+    ]
+  },
+  "gutimail": {
+    "estado": "empezando",
+    "progreso": 0.04,
+    "borrador": true,
+    "_progreso": "Por fases del producto (F1 a F6; F0 son pruebas de riesgo). 0,5 hecha y sin publicar, 0,25 en curso, 0 si falta. F1 (motor de correo) en curso; F2 a F6 por hacer (F6 es la publicación como código abierto). Repo sin remoto. Fuente: gutiline de gutimail, 2026-12-09.",
+    "dice": [
+      {
+        "t": "Recién empezada: va por la primera de sus seis fases.",
+        "fuente": "gutimail gutiline: GM-2 (F1) en curso, GM-3 a GM-7 por hacer"
+      }
+    ]
+  },
+  "gutiaiusage": {
+    "estado": "empezando",
+    "progreso": 0.07,
+    "borrador": true,
+    "_progreso": "Por fases del producto (1 a 7; la 0 son pruebas de viabilidad). 0,5 hecha y sin publicar, 0,25 en curso, 0 si falta. Fase 1 (esqueleto) en curso con 8 de 9 tareas; fase 2 (uso desde logs locales) empezada; 3 a 7 por hacer. Nombre provisional. Fuente: README y gutiline de gutiAIUSAGE, 2026-12-09.",
+    "dice": [
+      {
+        "t": "Recién empezada: está cerrando la primera de sus siete fases.",
+        "fuente": "gutiAIUSAGE gutiline: GUT-19 (fase 1) 8/9, GUT-29 (fase 2) 0/11, fases 3 a 7 por hacer"
+      }
+    ]
   }
 }

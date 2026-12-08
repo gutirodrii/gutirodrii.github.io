@@ -20,10 +20,11 @@
 <body>
 
 <header class="top">
-  <nav aria-label="Principal"><a href="#contacto">Contacto</a><a href="https://www.railconsulting.es">RAIL Consulting</a><a href="https://github.com/gutirodrii">GitHub</a></nav>
+  <nav aria-label="Principal"><a href="#clientes">Clientes</a><a href="#trayectoria">Trayectoria</a><a href="#codigo-abierto">Código abierto</a><a href="#contacto">Contacto</a></nav>
 </header>
 
 <main>
+<!-- Tú: la apertura -->
 <section class="yo" aria-label="Presentación">
   <h1>David<br>Gutiérrez</h1>
   <div class="retrato escena" data-mundo="retrato">
@@ -36,9 +37,10 @@
   </div>
 </section>
 
+<!-- Tu empresa: una pieza grande, con el texto encima -->
 <section class="proyecto" id="rail" aria-labelledby="rail-t">
   <div class="escena" data-mundo="rail">
-    <img src="assets/escenas/rail.jpg" alt="Un tramo de vía en obra, con la mascota de RAIL junto a una palanca de cambio de agujas" loading="lazy" decoding="async">
+    <picture><source media="(max-width:900px)" srcset="assets/escenas/rail-movil.jpg"><img src="assets/escenas/rail.jpg" alt="Un tramo de vía en obra, con la mascota de RAIL junto a una palanca de cambio de agujas" loading="lazy" decoding="async"></picture>
     <canvas aria-hidden="true"></canvas>
   </div>
   <div class="texto">
@@ -49,28 +51,66 @@
   </div>
 </section>
 
-<section class="proyecto espejo" id="kurtenglass" aria-labelledby="kurtenglass-t">
-  <div class="escena" data-mundo="kurtenglass">
-    <img src="assets/escenas/kurtenglass.jpg" alt="Un paquete de hojas de vidrio en su caballete de acero, sobre un trozo de suelo de nave, con la mascota de Kurtenglass delante" loading="lazy" decoding="async">
-    <canvas aria-hidden="true"></canvas>
-  </div>
-  <div class="texto">
-    <h2 id="kurtenglass-t">Kurtenglass</h2>
-    <p class="lead">El ERP a medida de un fabricante de cerramientos de cristal. Todo el taller en un solo sistema, del primer presupuesto a la instalación.</p>
-    <p class="como"><b>Cada pedido, de punta a punta</b>: mediciones, hojas de corte, lacado, compras, stock, albaranes y montaje, sin hojas de cálculo sueltas entre medias.</p>
+<!-- Clientes: dos mundos juntos; la mascota de cada uno crece con su proyecto -->
+<section class="clientes" id="clientes" aria-labelledby="clientes-t">
+  <h2 id="clientes-t">Clientes</h2>
+  <div class="pareja">
+    <article class="cliente" id="kurtenglass" aria-labelledby="kurtenglass-t">
+      <div class="escena" data-mundo="kurtenglass">
+        <picture><source media="(max-width:900px)" srcset="assets/escenas/kurtenglass-movil.jpg"><img src="assets/escenas/kurtenglass.jpg" alt="Un paquete de hojas de vidrio en su caballete de acero, sobre un trozo de suelo de nave, con la mascota de Kurtenglass delante" loading="lazy" decoding="async"></picture>
+        <canvas aria-hidden="true"></canvas>
+      </div>
+      <h3 id="kurtenglass-t">Kurtenglass</h3>
+      <p class="lead">El ERP a medida de un fabricante de cerramientos de cristal. Todo el taller en un solo sistema, del primer presupuesto a la instalación.</p>
+      <p class="como"><b>Cada pedido, de punta a punta</b>: mediciones, hojas de corte, lacado, compras, stock, albaranes y montaje, sin hojas de cálculo sueltas entre medias.</p>
+    </article>
+    <article class="cliente" id="csic" aria-labelledby="csic-t">
+      <div class="escena" data-mundo="csic">
+        <picture><source media="(max-width:900px)" srcset="assets/escenas/csic-movil.jpg"><img src="assets/escenas/csic.jpg" alt="Una poyata de laboratorio alicatada con una cubeta de cromatografía, donde el disolvente sube por una placa y separa tres pigmentos, y la mascota del CSIC al lado" loading="lazy" decoding="async"></picture>
+        <canvas aria-hidden="true"></canvas>
+      </div>
+      <h3 id="csic-t">CSIC</h3>
+      <p class="lead">La web del Grupo de Química y Bioquímica de Pigmentos, en el Instituto de la Grasa. Su investigación, su equipo y sus publicaciones, en español y en inglés.</p>
+      <p class="como"><b>El grupo publica por su cuenta</b>: miembros, publicaciones y noticias se editan en un gestor de contenidos, y la web los muestra al momento.</p>
+    </article>
   </div>
 </section>
 
-<section class="proyecto" id="csic" aria-labelledby="csic-t">
-  <div class="escena" data-mundo="csic">
-    <img src="assets/escenas/csic.jpg" alt="Una poyata de laboratorio alicatada con una cubeta de cromatografía, donde el disolvente sube por una placa y separa tres pigmentos, y la mascota del CSIC al lado" loading="lazy" decoding="async">
+<!-- Tu carrera: solo texto, sin escenas. Eres tú, no un proyecto -->
+<section class="trayectoria" id="trayectoria" aria-labelledby="trayectoria-t">
+  <h2 id="trayectoria-t">Trayectoria</h2>
+  <div class="relato">
+    <p>Empecé a programar en <b>2019</b>, con 16 años y por mi cuenta. En <b>2023</b> hice el bootcamp FullStack3r de Disrup3, y en <b>2024</b> entré en Data &amp; Business Analytics en la Universidad Loyola, donde estoy en 3.º.</p>
+    <p>Entre <b>julio de 2025</b> y <b>septiembre de 2026</b> trabajé como desarrollador freelance para el CSIC. En la Loyola investigo desde <b>octubre de 2025</b>: primero en el Loyola Behavioral Lab y, desde <b>octubre de 2026</b>, con una beca de investigación.</p>
+    <p>Hoy, además, soy cofundador de <b>RAIL Consulting</b>.</p>
+  </div>
+</section>
+
+<!-- Tu entorno de código abierto: un solo banco de trabajo con todas las apps, cada una en su punto -->
+<section class="abierto" id="codigo-abierto" aria-labelledby="abierto-t">
+  <div class="cabeza">
+    <h2 id="abierto-t">Código abierto</h2>
+    <p class="lead">Las herramientas de escritorio que me hago para macOS, escritas en Rust.</p>
+  </div>
+  <div class="escena" data-mundo="rust">
+    <picture><source media="(max-width:900px)" srcset="assets/escenas/rust-movil.jpg"><img src="assets/escenas/rust.jpg" alt="Un trozo de mesa de fresadora de aluminio con las mascotas de cuatro apps, cada una con una mordaza que sujeta un bloque a medio planear" loading="lazy" decoding="async"></picture>
     <canvas aria-hidden="true"></canvas>
   </div>
-  <div class="texto">
-    <h2 id="csic-t">CSIC</h2>
-    <p class="lead">La web del Grupo de Química y Bioquímica de Pigmentos, en el Instituto de la Grasa. Su investigación, su equipo y sus publicaciones, en español y en inglés.</p>
-    <p class="como"><b>El grupo publica por su cuenta</b>: miembros, publicaciones y noticias se editan en un gestor de contenidos, y la web los muestra al momento.</p>
-  </div>
+  <ul class="apps">
+    <li><b>gutishell</b> Una terminal pensada para trabajar con agentes de código. Dibuja con Metal, sin Electron ni WebView, y ocupa unos 60&nbsp;MB de memoria a pantalla completa.</li>
+    <li><b>gutifinder</b> Un explorador de archivos que dibuja en un grafo dónde se va el espacio de cada carpeta.</li>
+    <li><b>gutimail</b> Un cliente de correo, recién empezado.</li>
+    <li><b>gutiAIUSAGE</b> Una app de la barra de menús que enseñará cuánto uso y cuánto me cuesta la IA. Nombre provisional.</li>
+  </ul>
+</section>
+
+<!-- Hackathons: ligero, para ir acumulando -->
+<section class="hackathons" id="hackathons" aria-labelledby="hackathons-t">
+  <h2 id="hackathons-t">Hackathons</h2>
+  <ul>
+    <li><a href="https://gutirodrii.github.io/find-me/">Find Me</a>
+      <p>Minimalist Hack, en Devpost. Para encontrar a tus amigos en un festival sin cobertura: un solo archivo HTML de 31&nbsp;KB que funciona sin conexión.</p></li>
+  </ul>
 </section>
 </main>
 

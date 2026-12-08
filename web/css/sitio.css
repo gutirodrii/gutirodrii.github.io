@@ -1,5 +1,5 @@
 /* Estilos del sitio. Una sola hoja: la página es corta y así se descarga de una vez. */
-:root { --noche:#0B0C0D; --ink:#F3F2EE; --mute:#A2A29C; --rail:#93C572; --vidrio:#86CDB0; --pigmento:#E0A040; --pad:56px; }
+:root { --noche:#0B0C0D; --ink:#F3F2EE; --mute:#A2A29C; --rail:#93C572; --vidrio:#86CDB0; --pigmento:#E0A040; --aluminio:#E6EEF5; --pad:56px; }
 * { box-sizing:border-box; margin:0; }
 html { background:var(--noche); }
 body { background:var(--noche); color:var(--ink); font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
@@ -47,12 +47,40 @@ h2 { font-size:clamp(42px,4.6vw,70px); line-height:.92; letter-spacing:-.045em; 
 #rail { margin-top:-20px; }
 #rail .escena { top:-130px; right:0; width:62%; height:calc(100% + 130px); }
 #rail .ir, #rail .marca { color:var(--rail); }
-/* Kurtenglass: espejo, la pieza a la izquierda */
-#kurtenglass .escena { top:-30px; left:0; width:60%; height:calc(100% + 30px); }
-#kurtenglass .ir, #kurtenglass .marca { color:var(--vidrio); }
-/* CSIC: la pieza a la derecha, como RAIL */
-#csic .escena { top:-30px; right:0; width:60%; height:calc(100% + 30px); }
+/* ── Clientes: dos mundos juntos, el texto debajo de cada uno ── */
+.clientes { padding:150px var(--pad) 0; }
+.clientes > h2 { margin-bottom:8px; }
+.pareja { display:grid; grid-template-columns:1fr 1fr; column-gap:clamp(32px,4vw,72px); align-items:start; }
+.cliente .escena { position:relative; aspect-ratio:5/4; margin:0 -16px; }
+.cliente h3 { margin-top:8px; font-size:clamp(30px,2.8vw,42px); line-height:1; letter-spacing:-.04em; font-weight:700; }
+.cliente .lead { margin-top:14px; max-width:26em; font-size:18px; }
+.cliente .como { max-width:30em; font-size:15.5px; }
+#kurtenglass .marca { color:var(--vidrio); }
 #csic .marca { color:var(--pigmento); }
+
+/* ── Trayectoria: solo texto, grande, como un relato ── */
+.trayectoria { padding:170px var(--pad) 0; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2.4fr); column-gap:clamp(32px,4vw,72px); align-items:start; }
+.relato p { font-size:clamp(22px,2.1vw,31px); line-height:1.3; letter-spacing:-.02em; color:var(--mute); max-width:30em; }
+.relato p + p { margin-top:.9em; }
+.relato b { color:var(--ink); font-weight:500; }
+
+/* ── Código abierto: un banco de trabajo con todas las apps ── */
+.abierto { padding:170px var(--pad) 0; }
+.abierto .cabeza { max-width:34em; }
+.abierto .escena { position:relative; height:clamp(380px,40vw,620px); margin:8px calc(var(--pad) * -.5) 0; }
+.abierto .marca { color:var(--aluminio); }
+.apps { list-style:none; padding:0; margin-top:12px; columns:2; column-gap:clamp(32px,4vw,72px); max-width:1100px; }
+.apps li { break-inside:avoid; margin-bottom:18px; font-size:16px; line-height:1.5; color:var(--mute); }
+.apps b { display:block; color:var(--ink); font-weight:500; font-size:18px; margin-bottom:2px; }
+
+/* ── Hackathons: ligero, una línea por entrada ── */
+.hackathons { padding:150px var(--pad) 0; }
+.hackathons h2 { font-size:clamp(30px,2.8vw,42px); letter-spacing:-.04em; }
+.hackathons ul { list-style:none; padding:0; margin-top:22px; }
+.hackathons li { display:flex; align-items:baseline; gap:24px; flex-wrap:wrap; }
+.hackathons li a { font-size:22px; font-weight:500; letter-spacing:-.015em; transition:color .2s; }
+.hackathons li a:hover { color:var(--mute); }
+.hackathons li p { font-size:16px; line-height:1.5; color:var(--mute); max-width:40em; }
 
 /* ── Lo que dicen las mascotas: cómo va su proyecto (datos/estado.json) ── */
 .bocadillo { position:absolute; left:0; top:0; z-index:3; max-width:min(23em, calc(100% - 24px)); padding:11px 15px 12px;
@@ -79,13 +107,19 @@ h2 { font-size:clamp(42px,4.6vw,70px); line-height:.92; letter-spacing:-.045em; 
 
 @media (max-width:900px) {
   :root { --pad:20px; }
-  .top { padding:20px; justify-content:flex-start; } .top nav a { margin:0 22px 0 0; }
+  .top { padding:20px; justify-content:flex-start; } .top nav { display:flex; flex-wrap:wrap; gap:6px 18px; } .top nav a { margin:0; white-space:nowrap; }
   .yo { grid-template-columns:1fr; padding-top:72px; min-height:0; row-gap:28px; }
   .retrato { grid-column:1; grid-row:auto; width:62%; order:-1; }
   .dice { grid-template-columns:1fr; row-gap:16px; margin-top:0; }
   .proyecto, .proyecto.espejo { display:block; height:auto; padding:56px 20px 8px; }
   .texto { width:auto; }
   #rail { margin-top:0; }
-  .proyecto .escena, #rail .escena, #kurtenglass .escena, #csic .escena { position:relative; inset:auto; width:calc(100% + 40px); height:86vw; min-height:320px; margin:0 -20px; }
+  .proyecto .escena, #rail .escena { position:relative; inset:auto; width:calc(100% + 40px); height:86vw; min-height:320px; margin:0 -20px; }
+  .clientes, .trayectoria, .abierto, .hackathons { padding-top:110px; }
+  .pareja { grid-template-columns:1fr; row-gap:64px; }
+  .cliente .escena { margin:0 -20px; }
+  .trayectoria { grid-template-columns:1fr; row-gap:20px; }
+  .abierto .escena { height:72vw; min-height:280px; margin:8px -20px 0; }
+  .apps { columns:1; }
   .contacto { padding-top:96px; }
 }
