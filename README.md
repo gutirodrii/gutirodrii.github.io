@@ -23,6 +23,7 @@ web/                  la web, tal cual se publica
   vendor/three/       three.js r187
 disenos/              laboratorio: aquí se prueban las secciones nuevas antes de pasarlas a web/
 modelos/              scripts de Blender que generan las mascotas y el retrato
+marca/guti/           identidad de las apps: símbolo, logotipo, iconos (SVG, PNG, icns) y tema de colores
 herramientas/         servidor local y renderizado de las imágenes fijas
 ```
 
@@ -48,7 +49,7 @@ Cada tipo de cosa tiene su formato, y no van todas en el mismo molde:
 - **RAIL Consulting**: tu empresa. Una pieza 3D grande con el texto encima.
 - **Clientes**: los mundos de cada cliente, de dos en dos, con el texto debajo. La mascota representa al cliente y crece con su proyecto.
 - **Trayectoria**: trabajo y estudios. Solo texto, sin escenas ni mascotas.
-- **Código abierto**: sin mascotas. Un menú con las apps en Rust; cada una enseña qué es, cómo va (de `estado.json`) y su repo cuando sea público. El mockup de cada app entra cuando esté la marca.
+- **Código abierto**: sin mascotas. Un menú con las apps en Rust; cada una enseña qué es, cómo va (de `estado.json`) y su repo cuando sea público. Los iconos salen de `marca/guti/png/` (64, 256 y 512 px, en `web/assets/apps/`). Las capturas de cada app entran cuando las haya.
 - **Hackathons**: una línea por entrada.
 
 ## Escenas: 3D o imagen fija

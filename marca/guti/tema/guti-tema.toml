@@ -1,0 +1,55 @@
+# guti · tema base (v1). Colores en hex.
+
+[interfaz.oscuro]
+fondo = "#0B0C0D"
+superficie-1 = "#131416"
+superficie-2 = "#1B1C1E"
+superficie-3 = "#242528"
+borde = "#2D2E31"
+borde-fuerte = "#3D3F43"
+texto = "#F3F2EE"
+texto-2 = "#A8AAAD"
+texto-3 = "#85888D"
+acento = "#F3F2EE"
+sobre-acento = "#0B0C0D"
+seleccion = "#2F3136"
+exito = "#4CC38A"
+aviso = "#F5B83D"
+error = "#F0564A"
+
+[interfaz.claro]
+fondo = "#F3F2EE"
+superficie-1 = "#FAFAF8"
+superficie-2 = "#FFFFFF"
+superficie-3 = "#E9E8E3"
+borde = "#DAD9D3"
+borde-fuerte = "#C2C1BA"
+texto = "#0B0C0D"
+texto-2 = "#55585C"
+texto-3 = "#696C70"
+acento = "#0B0C0D"
+sobre-acento = "#F3F2EE"
+seleccion = "#DCDBD5"
+exito = "#18794A"
+aviso = "#8A5A00"
+error = "#C4352B"
+
+[ansi.oscuro]
+fondo = "#0B0C0D"
+texto = "#F3F2EE"
+cursor = "#F3F2EE"
+seleccion = "#2F3136"
+# color0..color7
+normal = ["#1B1C1E", "#F0564A", "#4CC38A", "#F5B83D", "#5AA2F5", "#E07AB8", "#4CC9D9", "#C9CACC"]
+# color8..color15
+brillante = ["#7C7F84", "#FF7B70", "#73DBA6", "#FFD166", "#86BCFF", "#F2A0D0", "#7FE0EC", "#FFFFFF"]
+
+[ansi.claro]
+fondo = "#F3F2EE"
+texto = "#0B0C0D"
+cursor = "#0B0C0D"
+seleccion = "#DCDBD5"
+# color0..color7
+normal = ["#0B0C0D", "#C4352B", "#18794A", "#8A5A00", "#1F5FBF", "#A83B85", "#0E7480", "#696C70"]
+# color8..color15
+brillante = ["#55585C", "#D9453A", "#1E8E58", "#A06C00", "#2F74DB", "#BF4B9A", "#12909E", "#808387"]

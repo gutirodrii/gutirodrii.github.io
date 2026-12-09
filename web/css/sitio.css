@@ -66,22 +66,29 @@ h2 { font-size:clamp(42px,4.6vw,70px); line-height:.92; letter-spacing:-.045em; 
 
 /* ── Código abierto: un menú de apps y la ficha de la elegida, sin escenas ni mascotas ── */
 .abierto { padding:170px var(--pad) 0; }
+.abierto .cabeza { display:flex; justify-content:space-between; align-items:center; gap:24px; }
+.abierto .firma { height:30px; width:auto; opacity:.9; }
 .abierto > .lead { margin-top:16px; max-width:30em; font-size:20px; line-height:1.38; }
 .apps { margin-top:48px; }
 .apps-menu { display:flex; flex-wrap:wrap; gap:8px 40px; }
-.apps-menu button { all:unset; cursor:pointer; font-size:clamp(26px,2.6vw,38px); font-weight:700; letter-spacing:-.035em; color:#4a4a47; transition:color .2s; }
+.apps-menu button { all:unset; display:inline-flex; align-items:center; gap:12px; cursor:pointer; font-size:clamp(26px,2.6vw,38px); font-weight:700; letter-spacing:-.035em; color:#4a4a47; transition:color .2s; }
 .apps-menu button:hover { color:var(--mute); }
+.apps-menu button img { width:32px; height:32px; opacity:.4; transition:opacity .2s; }
+.apps-menu button:hover img { opacity:.7; }
 .apps-menu button[aria-selected="true"] { color:var(--ink); }
+.apps-menu button[aria-selected="true"] img { opacity:1; }
 .apps-menu button:focus-visible { outline:2px solid var(--ink); outline-offset:6px; border-radius:2px; }
-.app { margin-top:28px; max-width:40em; }
+.app { margin-top:36px; max-width:58em; display:grid; grid-template-columns:168px 1fr; column-gap:44px; grid-template-rows:repeat(4,auto) 1fr; }
+.app > * { grid-column:2; }
+.app .icono { grid-column:1; grid-row:1 / span 5; width:168px; height:168px; }
 .app + .app { margin-top:56px; }                         /* sin JS se ven todas, una tras otra */
 [data-apps].listo .app + .app { margin-top:28px; }
 .app[hidden] { display:none; }
-.app .que { font-size:22px; line-height:1.34; letter-spacing:-.012em; }
+.app .que { margin-top:10px; font-size:22px; line-height:1.34; letter-spacing:-.012em; }
 .app .detalle { margin-top:14px; font-size:16px; line-height:1.55; color:var(--mute); }
 .app .estado { margin-top:18px; font-size:16px; font-weight:500; color:var(--aluminio); }
 .app .estado:empty { display:none; }
-.app .repo { display:inline-block; margin-top:18px; font-size:17px; font-weight:500; }
+.app .repo { justify-self:start; margin-top:18px; font-size:17px; font-weight:500; }
 
 /* ── Hackathons: ligero, una línea por entrada ── */
 .hackathons { padding:150px var(--pad) 0; }
@@ -129,6 +136,11 @@ h2 { font-size:clamp(42px,4.6vw,70px); line-height:.92; letter-spacing:-.045em; 
   .pareja { grid-template-columns:1fr; row-gap:64px; }
   .cliente .escena { margin:0 -20px; }
   .trayectoria { grid-template-columns:1fr; row-gap:20px; }
-  .apps-menu { gap:6px 24px; }
+  .apps-menu { gap:10px 24px; }
+  .apps-menu button { gap:10px; }
+  .apps-menu button img { width:26px; height:26px; }
+  .app { grid-template-columns:1fr; }
+  .app > *, .app .icono { grid-column:1; grid-row:auto; }
+  .app .icono { width:96px; height:96px; margin-bottom:8px; }
   .contacto { padding-top:96px; }
 }

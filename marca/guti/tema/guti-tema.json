@@ -1,0 +1,162 @@
+{
+  "nombre": "guti",
+  "version": 1,
+  "interfaz": {
+    "oscuro": {
+      "fondo": "#0B0C0D",
+      "superficie-1": "#131416",
+      "superficie-2": "#1B1C1E",
+      "superficie-3": "#242528",
+      "borde": "#2D2E31",
+      "borde-fuerte": "#3D3F43",
+      "texto": "#F3F2EE",
+      "texto-2": "#A8AAAD",
+      "texto-3": "#85888D",
+      "acento": "#F3F2EE",
+      "sobre-acento": "#0B0C0D",
+      "seleccion": "#2F3136",
+      "exito": "#4CC38A",
+      "aviso": "#F5B83D",
+      "error": "#F0564A"
+    },
+    "claro": {
+      "fondo": "#F3F2EE",
+      "superficie-1": "#FAFAF8",
+      "superficie-2": "#FFFFFF",
+      "superficie-3": "#E9E8E3",
+      "borde": "#DAD9D3",
+      "borde-fuerte": "#C2C1BA",
+      "texto": "#0B0C0D",
+      "texto-2": "#55585C",
+      "texto-3": "#696C70",
+      "acento": "#0B0C0D",
+      "sobre-acento": "#F3F2EE",
+      "seleccion": "#DCDBD5",
+      "exito": "#18794A",
+      "aviso": "#8A5A00",
+      "error": "#C4352B"
+    }
+  },
+  "ansi": {
+    "oscuro": {
+      "fondo": "#0B0C0D",
+      "texto": "#F3F2EE",
+      "cursor": "#F3F2EE",
+      "seleccion": "#2F3136",
+      "normal": {
+        "negro": "#1B1C1E",
+        "rojo": "#F0564A",
+        "verde": "#4CC38A",
+        "amarillo": "#F5B83D",
+        "azul": "#5AA2F5",
+        "magenta": "#E07AB8",
+        "cian": "#4CC9D9",
+        "blanco": "#C9CACC"
+      },
+      "brillante": {
+        "negro": "#7C7F84",
+        "rojo": "#FF7B70",
+        "verde": "#73DBA6",
+        "amarillo": "#FFD166",
+        "azul": "#86BCFF",
+        "magenta": "#F2A0D0",
+        "cian": "#7FE0EC",
+        "blanco": "#FFFFFF"
+      }
+    },
+    "claro": {
+      "fondo": "#F3F2EE",
+      "texto": "#0B0C0D",
+      "cursor": "#0B0C0D",
+      "seleccion": "#DCDBD5",
+      "normal": {
+        "negro": "#0B0C0D",
+        "rojo": "#C4352B",
+        "verde": "#18794A",
+        "amarillo": "#8A5A00",
+        "azul": "#1F5FBF",
+        "magenta": "#A83B85",
+        "cian": "#0E7480",
+        "blanco": "#696C70"
+      },
+      "brillante": {
+        "negro": "#55585C",
+        "rojo": "#D9453A",
+        "verde": "#1E8E58",
+        "amarillo": "#A06C00",
+        "azul": "#2F74DB",
+        "magenta": "#BF4B9A",
+        "cian": "#12909E",
+        "blanco": "#808387"
+      }
+    }
+  },
+  "contraste": {
+    "oscuro": {
+      "texto / fondo": 17.48,
+      "texto / superficie-2": 15.22,
+      "texto-2 / fondo": 8.41,
+      "texto-2 / superficie-2": 7.32,
+      "texto-3 / fondo": 5.5,
+      "texto-3 / superficie-2": 4.79,
+      "exito / fondo": 8.84,
+      "exito / superficie-2": 7.7,
+      "aviso / fondo": 11.01,
+      "aviso / superficie-2": 9.59,
+      "error / fondo": 5.72,
+      "error / superficie-2": 4.98,
+      "sobre-acento / acento": 17.48
+    },
+    "claro": {
+      "texto / fondo": 17.48,
+      "texto / superficie-2": 19.58,
+      "texto-2 / fondo": 6.38,
+      "texto-2 / superficie-2": 7.15,
+      "texto-3 / fondo": 4.71,
+      "texto-3 / superficie-2": 5.28,
+      "exito / fondo": 4.84,
+      "exito / superficie-2": 5.42,
+      "aviso / fondo": 5.29,
+      "aviso / superficie-2": 5.93,
+      "error / fondo": 4.82,
+      "error / superficie-2": 5.4,
+      "sobre-acento / acento": 17.48
+    },
+    "oscuro-ansi": {
+      "normal negro": 1.15,
+      "normal rojo": 5.72,
+      "normal verde": 8.84,
+      "normal amarillo": 11.01,
+      "normal azul": 7.39,
+      "normal magenta": 7.13,
+      "normal cian": 9.94,
+      "normal blanco": 11.94,
+      "brillante negro": 4.87,
+      "brillante rojo": 7.76,
+      "brillante verde": 11.57,
+      "brillante amarillo": 13.58,
+      "brillante azul": 9.93,
+      "brillante magenta": 9.99,
+      "brillante cian": 12.84,
+      "brillante blanco": 19.58
+    },
+    "claro-ansi": {
+      "normal negro": 17.48,
+      "normal rojo": 4.82,
+      "normal verde": 4.84,
+      "normal amarillo": 5.29,
+      "normal azul": 5.44,
+      "normal magenta": 5.17,
+      "normal cian": 4.9,
+      "normal blanco": 4.71,
+      "brillante negro": 6.38,
+      "brillante rojo": 3.86,
+      "brillante verde": 3.7,
+      "brillante amarillo": 4.04,
+      "brillante azul": 4.04,
+      "brillante magenta": 4.0,
+      "brillante cian": 3.4,
+      "brillante blanco": 3.4
+    }
+  }
+}
