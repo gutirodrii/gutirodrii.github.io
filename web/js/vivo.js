@@ -9,6 +9,7 @@ import { ruta, reducido } from './escena.js';
 
 const todas = fetch(ruta('datos/frases.json'), { cache: 'no-cache' }).then(r => r.json()).catch(() => ({}));
 
+const ENTRA = 0.24, SALE = 0.2, HUECO = 1.4, DESCANSO = 7;   // segundos
 const POR_PALABRA = reducido ? 0 : 0.055;
 
 // Varias mascotas en una misma sección hablan por turnos, una frase cada una: crearTurno() y se pasa a cada crearVoz.

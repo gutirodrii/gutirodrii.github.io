@@ -24,9 +24,9 @@ for (const { sufijo, viewport } of TAMANOS) {
   await pagina.goto(`${URL_BASE}/?3d=1&quieto`, { waitUntil: 'load' });
   // solo la escena y su porcentaje; el resto, invisible (RAIL sube por encima de su sección y pisa la apertura)
   await pagina.addStyleTag({ content: `body * { visibility:hidden !important; }
-    .escena:not(.retrato), .escena:not(.retrato) canvas { visibility:visible !important; }
+    .escena, .escena canvas { visibility:visible !important; }
     .escena img { display:none !important; }` });
-  const mundos = await pagina.$$eval('.escena[data-mundo]:not(.retrato)', els => els.map(e => e.dataset.mundo));
+  const mundos = await pagina.$$eval('.escena[data-mundo]', els => els.map(e => e.dataset.mundo));
   for (const mundo of mundos) {
     const escena = pagina.locator(`.escena[data-mundo="${mundo}"]`);
     await escena.scrollIntoViewIfNeeded();

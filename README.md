@@ -11,7 +11,7 @@ web/                  la web, tal cual se publica
   js/
     principal.js      decide 3D o imagen fija y carga cada escena al acercarse a ella
     escena.js         lo común a todas las escenas: renderer, texturas, puntero, bucle de dibujo
-    mundos/           una escena por mundo (retrato, rail, kurtenglass, csic)
+    mundos/           una escena por mundo (rail, kurtenglass, csic)
     vivo.js           el bocadillo de cada mascota, con sus frases de datos/frases.json
     apps.js           menú de las apps de código abierto
     demo-gutishell.js, contacto.js, trayectoria.js   la demo, el botón de copiar y el título que sigue al scroll
@@ -20,10 +20,9 @@ web/                  la web, tal cual se publica
     escenas/          imagen fija de cada escena, de escritorio y de móvil (la generan las herramientas)
     mascotas/<id>/    mascota.glb y sus texturas horneadas en Blender
     texturas/         materiales escaneados de Poly Haven (CC0)
-    retrato/          capas del retrato en relieve
   vendor/three/       three.js r187
 disenos/              laboratorio: aquí se prueban las secciones nuevas antes de pasarlas a web/
-modelos/              scripts de Blender que generan las mascotas y el retrato
+modelos/              scripts de Blender que generan las mascotas (y el antiguo retrato en relieve)
 marca/guti/           identidad de las apps: símbolo, logotipo, iconos (SVG, PNG, icns) y tema de colores
 herramientas/         servidor local y renderizado de las imágenes fijas
 ```
@@ -45,7 +44,7 @@ Parámetros útiles en la URL:
 
 Cada tipo de cosa tiene su formato, y no van todas en el mismo molde:
 
-- **Apertura**: tú, con el retrato en relieve.
+- **Apertura**: tú, con tu foto, quieta.
 - **RAIL Consulting**: tu empresa. Una pieza 3D grande con el texto encima.
 - **Clientes**: los mundos de cada cliente, de dos en dos, con el texto debajo. La mascota representa al cliente, siempre completa, y cuenta en un bocadillo qué hace su proyecto (`web/datos/frases.json`).
 - **Trayectoria**: cargos y estudios con sus fechas, de lo más reciente a lo más antiguo. Sin escenas ni mascotas, y sin repetir la bio de la apertura.

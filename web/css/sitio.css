@@ -12,10 +12,12 @@ a { color:inherit; text-decoration:none; }
 .top nav a:hover { color:var(--ink); }
 
 /* ── Apertura ─────────────────────────────────────────── */
-.yo { position:relative; z-index:2; display:grid; grid-template-columns:minmax(0,1fr) clamp(300px,29vw,440px); column-gap:clamp(40px,5vw,88px);
+.yo { position:relative; z-index:2; display:grid; grid-template-columns:minmax(0,1fr) clamp(220px,21vw,300px); column-gap:clamp(40px,5vw,88px);
       padding:96px var(--pad) 24px; align-content:start; }
 h1 { grid-column:1; font-size:clamp(64px,11.6vw,184px); line-height:.86; letter-spacing:-.043em; font-weight:700; margin:0 0 0 -.055em; padding-top:.04em; }
-.retrato { grid-column:2; grid-row:1 / span 2; position:relative; aspect-ratio:4/5; margin-top:8px; overflow:hidden; background:#d8dde3; }
+.retrato { grid-column:2; grid-row:1 / span 2; aspect-ratio:4/5; margin-top:8px; overflow:hidden; background:#d8dde3; }
+/* la foto, quieta. La original mide 800 px: el marco no pasa de 300 x 375 px, así en pantallas Retina no se amplía y se ve nítida */
+.retrato img { display:block; width:100%; height:100%; object-fit:cover; }
 .dice { grid-column:1; display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); column-gap:clamp(32px,4vw,64px); align-items:start; margin-top:clamp(36px,5vh,60px); }
 .hago { font-size:clamp(24px,2.3vw,34px); line-height:1.12; letter-spacing:-.022em; max-width:13em; }
 .carrera { font-size:17px; line-height:1.52; color:var(--mute); max-width:25em; padding-top:.3em; }
@@ -28,7 +30,6 @@ h1 { grid-column:1; font-size:clamp(64px,11.6vw,184px); line-height:.86; letter-
 .escena canvas.listo { opacity:1; }
 .escena:has(canvas.listo) img { opacity:0; }           /* RAIL es transparente: la imagen no puede quedar detrás */
 [data-escenas="fija"] .escena canvas, .escena.sin-3d canvas { display:none; }
-.retrato.escena img { object-fit:cover; }                /* la foto llena el marco */
 
 /* ── Proyectos: compactos, uno y medio por pantalla ────── */
 .proyecto { position:relative; display:flex; align-items:center; height:clamp(500px,62vh,620px); padding:0 var(--pad); }
