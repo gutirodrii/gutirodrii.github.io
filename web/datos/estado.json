@@ -4,7 +4,7 @@
   "rail": {
     "estado": "entera",
     "progreso": 1,
-    "borrador": true,
+    "borrador": false,
     "dice": [
       {
         "t": "Primero estudio cómo trabaja la empresa.",
@@ -19,7 +19,7 @@
   "kurtenglass": {
     "estado": "en-uso",
     "progreso": 0.77,
-    "borrador": true,
+    "borrador": false,
     "_progreso": "Media de las áreas del ERP. Cada área vale 1 si está estable (en producción y sin cambios en 30 días), 0,8 si está en producción pero aún cambia, 0,5 si está hecha y entrando en producción, 0 si falta. Fuente: historial de MVP2-kurtenglass y gutiline.",
     "areas": {
       "ventas y presupuestos": 0.8,
@@ -41,17 +41,13 @@
       {
         "t": "Dirección ve lo que cuesta de verdad cada expediente.",
         "fuente": "área 'dirección: costes'; herramientas costes_expediente y costes_resumen"
-      },
-      {
-        "t": "En producción desde marzo, y todavía se está afinando.",
-        "fuente": "servidor en producción el 2026-03-24; nueve áreas a 0,8 (en producción, aún cambian)"
       }
     ]
   },
   "csic": {
     "estado": "en-obra",
     "progreso": 0.47,
-    "borrador": true,
+    "borrador": false,
     "_progreso": "Mismo criterio que Kurtenglass, por partes de la web: 1 estable en producción, 0,8 en producción pero aún cambia, 0,5 hecha y en el servidor sin abrir al público, 0 si falta. La web está subida a su servidor (GUT-126) pero el dominio aún enseña 'Web en construcción' (comprobado el 2026-12-08). Proyectos va a 0,25 porque falta conectarla al gestor (GUT-145).",
     "areas": {
       "inicio": 0.5,
