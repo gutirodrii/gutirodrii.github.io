@@ -59,6 +59,7 @@ h2 { font-size:clamp(42px,4.6vw,70px); line-height:.92; letter-spacing:-.045em; 
 
 /* ── Trayectoria: cargos y fechas, de lo más reciente a lo más antiguo, sin escenas ── */
 .trayectoria { padding:170px var(--pad) 0; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2.4fr); column-gap:clamp(32px,4vw,72px); align-items:start; }
+.trayectoria h2 { position:sticky; top:48px; }            /* acompaña al scroll mientras dura la lista */
 .hitos { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:40px; max-width:52em; }
 .hitos li { display:grid; grid-template-columns:minmax(0,11em) minmax(0,1fr); column-gap:32px; align-items:baseline; }
 .hitos .cuando { font-size:16px; line-height:1.4; color:var(--mute); }
@@ -79,14 +80,16 @@ h2 { font-size:clamp(42px,4.6vw,70px); line-height:.92; letter-spacing:-.045em; 
 .apps-menu button[aria-selected="true"] { color:var(--ink); }
 .apps-menu button[aria-selected="true"] img { opacity:1; }
 .apps-menu button:focus-visible { outline:2px solid var(--ink); outline-offset:6px; border-radius:2px; }
-.app { margin-top:36px; max-width:1100px; display:grid; grid-template-columns:168px 1fr; column-gap:44px; grid-template-rows:repeat(4,auto) 1fr auto; }
-.app > * { grid-column:2; }
-.app .icono { grid-column:1; grid-row:1 / span 5; width:168px; height:168px; }
-.app .demo { grid-column:1 / -1; grid-row:6; margin:48px 0 0; }
+.app { margin-top:36px; display:grid; grid-template-columns:minmax(0,40em); column-gap:clamp(40px,4.5vw,80px); align-content:start; }
+.app > * { grid-column:1; }
+.app .icono { width:120px; height:120px; margin-bottom:22px; }
+/* con demo: la descripción a la izquierda y la demo al otro lado */
+.app:has(.demo) { grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); }
+.app .demo { grid-column:2; grid-row:1 / span 8; margin:0; align-self:start; }
 .app + .app { margin-top:56px; }                         /* sin JS se ven todas, una tras otra */
 [data-apps].listo .app + .app { margin-top:28px; }
 .app[hidden] { display:none; }
-.app .que { margin-top:10px; font-size:22px; line-height:1.34; letter-spacing:-.012em; }
+.app .que { font-size:22px; line-height:1.34; letter-spacing:-.012em; }
 .app .que, .app .detalle { max-width:40em; }
 .app .detalle { margin-top:14px; font-size:16px; line-height:1.55; color:var(--mute); }
 .app .estado { margin-top:18px; font-size:16px; font-weight:500; color:var(--aluminio); }
@@ -115,6 +118,11 @@ h2 { font-size:clamp(42px,4.6vw,70px); line-height:.92; letter-spacing:-.045em; 
 /* el porcentaje del proyecto, fijo encima de la silueta de la mascota terminada */
 .marca { position:absolute; left:0; top:0; z-index:3; pointer-events:none; font-size:15px; font-weight:500; letter-spacing:-.01em;
          font-variant-numeric:tabular-nums; white-space:nowrap; }
+@media (max-width:1280px) { .app:has(.demo) { grid-template-columns:minmax(0,1fr) minmax(0,1.9fr); } }
+@media (max-width:1024px) {
+  .app:has(.demo) { grid-template-columns:minmax(0,1fr); }
+  .app .demo { grid-column:1; grid-row:auto; margin-top:32px; }
+}
 @media (prefers-reduced-motion: reduce) { .bocadillo, .bocadillo p span { transition:none; scale:1; } }
 
 /* ── Contacto (provisional: falta diseñarlo) ──────────── */
@@ -145,24 +153,22 @@ h2 { font-size:clamp(42px,4.6vw,70px); line-height:.92; letter-spacing:-.045em; 
   .pareja { grid-template-columns:1fr; row-gap:64px; }
   .cliente .escena { margin:0 -20px; }
   .trayectoria { grid-template-columns:1fr; row-gap:28px; }
+  .trayectoria h2 { position:static; }
   .hitos { gap:30px; }
   .hitos li { grid-template-columns:1fr; row-gap:4px; }
   .apps-menu { gap:10px 24px; }
   .apps-menu button { gap:10px; }
   .apps-menu button img { width:26px; height:26px; }
-  .app { grid-template-columns:1fr; }
-  .app > *, .app .icono, .app .demo { grid-column:1; grid-row:auto; }
-  .app .demo { margin-top:32px; }
-  .app .icono { width:96px; height:96px; margin-bottom:8px; }
+  .app .icono { width:96px; height:96px; margin-bottom:16px; }
   .contacto { padding-top:96px; }
 }
 
-/* ── Demo de gutishell: su interfaz en HTML, con datos inventados. Escala con el ancho (1em = 1/110 del ancho);
-      por debajo de 640 px se queda solo el terminal ── */
+/* ── Demo de gutishell: su interfaz en HTML, con datos inventados. Escala con el ancho (1em = 1/88 del ancho);
+      por debajo de 520 px se queda solo el terminal ── */
 .demo { container-type:inline-size; }
 .gs { --fondo:#2f343f; --lado:#363b46; --alto:#3b404b; --activo:#494e58; --linea:#454a55; --txt:#d9dee8; --apagado:#737883;
   --pest:#959aa4; --trabaja:#dfc184; --verde:#7ed093; --rojo:#e88a82; --agente:#cc7c5e; --term:#999;
-  font-size:calc(100cqw / 110); display:grid; grid-template-columns:27em 1fr; height:60em; overflow:hidden;
+  font-size:calc(100cqw / 88); display:grid; grid-template-columns:24em 1fr; height:58em; overflow:hidden;
   border-radius:2em; background:var(--fondo); color:var(--txt); box-shadow:0 0 0 1px #4d525d, 0 3em 8em rgba(0,0,0,.55);
   font-family:-apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; letter-spacing:0; text-align:left; }
 .gs p { margin:0; }
@@ -211,7 +217,7 @@ h2 { font-size:clamp(42px,4.6vw,70px); line-height:.92; letter-spacing:-.045em; 
 @keyframes gs-parpadeo { 50% { opacity:0; } }
 .gs-estado { font-family:ui-monospace, "SF Mono", Menlo, monospace; font-size:1.2em; color:#74767a; padding:.8em 1.4em 1.2em; }
 @media (prefers-reduced-motion:reduce) { .gs-cursor { animation:none; } }
-@container (max-width:640px) {
+@container (max-width:520px) {
   .gs { font-size:calc(100cqw / 52); grid-template-columns:1fr; height:auto; min-height:60em; border-radius:1.6em; }
   .gs-lado { display:none; }
   .gs-term { padding:1.8em 1.6em .8em; }
