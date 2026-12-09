@@ -5,14 +5,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { ruta, params, reducido, crearRenderer, cargadorTexturas, materialEscaneado, materialMascota, rutaMascota,
          degradado, cargarCielo, seguirPuntero, alTocar, encuadre, bucle } from '../escena.js';
-import { crearVoz, leerEstado, tamano, matSilueta, silueta } from '../vivo.js';
 
 export default async function iniciar(canvas) {
-  const voz = crearVoz({ id: 'rail', canvas });              // la mascota cuenta cómo va RAIL
-  // Progreso (estado.json): RAIL está entera, así que la vía está tendida de punta a punta y la mascota a tamaño completo.
-  // Por debajo de 1, la vía se queda a medias y la mascota crece dentro de su silueta.
-  const PROGRESO = params.has('progreso') ? Number(params.get('progreso')) : ((await leerEstado('rail'))?.progreso ?? 1);
-  const ENTERA = PROGRESO >= 1;
 
   const renderer = crearRenderer(canvas, { exposicion: 0.9 });   // transparente: la pieza flota sobre la página
 
@@ -120,9 +114,8 @@ export default async function iniciar(canvas) {
   traviesas.castShadow = traviesas.receiveShadow = true;
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), P3 = new THREE.Vector3(), S1 = new THREE.Vector3(1, 1, 1), C = new THREE.Color();
   xTraviesas.forEach((x, i) => {
-    const suelta = !ENTERA && x < -1.2;                                   // en obra, la última aún sin alinear
-    E.set(0, (azar() - .5) * 0.014 + (suelta ? 0.05 : 0) + (azar() > .5 ? Math.PI : 0), 0);
-    M.compose(P3.set(x + (azar() - .5) * 0.02, -0.08 + (azar() - .5) * 0.006, Z_VIA + (azar() - .5) * 0.03 + (suelta ? 0.07 : 0)), Q.setFromEuler(E), S1);
+    E.set(0, (azar() - .5) * 0.014 + (azar() > .5 ? Math.PI : 0), 0);
+    M.compose(P3.set(x + (azar() - .5) * 0.02, -0.08 + (azar() - .5) * 0.006, Z_VIA + (azar() - .5) * 0.03), Q.setFromEuler(E), S1);
     traviesas.setMatrixAt(i, M);
     const v = 0.78 + azar() * 0.32;
     traviesas.setColorAt(i, C.setRGB(v, v * (0.94 + azar() * 0.08), v * (0.88 + azar() * 0.1)));
@@ -155,9 +148,8 @@ export default async function iniciar(canvas) {
     return g;
   }
   const Y_CARRIL = 0.012;
-  // [z, desde dónde llega]: en obra, los carriles se cortan donde va el tendido; entera, corren todo el tramo
-  const tendido = x => ENTERA ? X0 : Math.max(X0, X1 - (X1 - x) * PROGRESO / 0.62);
-  const carriles = [[Z_VIA - (ANCHO_VIA / 2 + 0.036), tendido(-0.62)], [Z_VIA + (ANCHO_VIA / 2 + 0.036), tendido(-0.03)]];
+  // [z, desde dónde llega]: los carriles corren todo el tramo
+  const carriles = [[Z_VIA - (ANCHO_VIA / 2 + 0.036), X0], [Z_VIA + (ANCHO_VIA / 2 + 0.036), X0]];
   carriles.forEach(([z, xFin]) => {
     const c = carril(X1 - xFin);
     c.position.set(xFin, Y_CARRIL, z);
@@ -218,13 +210,7 @@ export default async function iniciar(canvas) {
     });
     raiz.position.set(MASCOTA.x, Y_SUELO, MASCOTA.z);
     raiz.rotation.y = MASCOTA.giro;
-    if (!ENTERA) {                                                // la silueta de cómo será terminada
-      const s = silueta(raiz, matSilueta(0x93C572, 0.38));
-      s.scale.setScalar(MASCOTA.escala);
-      pieza.add(s);
-      mascota.silueta = s.getObjectByName('casco');
-    }
-    mascota.escala = MASCOTA.escala * tamano(PROGRESO);
+    mascota.escala = MASCOTA.escala;
     raiz.scale.setScalar(mascota.escala);
     pieza.add(raiz);
     mascota.raiz = raiz;
@@ -279,17 +265,17 @@ export default async function iniciar(canvas) {
 
   /* ── Vida: mira al puntero, parpadea, y tira de la palanca si se le toca ── */
   const puntero = seguirPuntero(canvas);
-  alTocar(canvas, camera, () => mascota.raiz, () => { tirar(); voz.decir(); });
+  alTocar(canvas, camera, () => mascota.raiz, () => tirar());
 
   if (params.has('depura')) window.__rail = { mascota, scene, camera, renderer };
   const cab = new THREE.Vector3();
-  let parpadeo = 2.5, giroPieza = 0, habla = 0, obra = 14;
+  let parpadeo = 2.5, giroPieza = 0, obra = 14;
   function vida(dt, t) {
     if (!mascota.raiz) return;
     // respira: el pecho sube y baja muy poco
     mascota.raiz.scale.y = mascota.escala * (1 + Math.sin(t * 1.5) * 0.004);
     // cada cierto tiempo vuelve a la palanca, sin que nadie se lo pida
-    if (voz && !reducido) { obra -= dt; if (obra < 0) { tirar(); obra = 16 + Math.random() * 8; } }
+    if (!reducido) { obra -= dt; if (obra < 0) { tirar(); obra = 16 + Math.random() * 8; } }
     mascota.mixer?.update(dt);
     // hacia dónde mirar: la posición del puntero respecto a su cabeza, en pantalla
     let yaw = 0, pitch = 0, mx = 0, my = 0;
@@ -305,20 +291,18 @@ export default async function iniciar(canvas) {
     const k = 1 - Math.exp(-dt * 5);
     const antes = mascota.giro;
     mascota.giro += (yaw - mascota.giro) * k; mascota.cabeceo += (pitch - mascota.cabeceo) * k;
-    // al hablar asiente un poco con cada golpe de voz
-    const asiente = reducido ? 0 : habla * Math.max(0, Math.sin(t * 8.5)) * 0.045;
-    mascota.cabeza.rotation.set(mascota.cabeceo + asiente, mascota.giro, 0, 'YXZ');
+    mascota.cabeza.rotation.set(mascota.cabeceo, mascota.giro, 0, 'YXZ');
     // el casco llega un instante después que la cabeza
     const inercia = THREE.MathUtils.clamp((mascota.giro - antes) / Math.max(dt, 1e-3) * 0.02, -0.08, 0.08);
     E.set(0, -inercia, inercia * 0.6);
     mascota.casco.quaternion.copy(mascota.cascoBase).multiply(Q.setFromEuler(E));
     // cejas: se levantan mientras tira de la palanca
     const esfuerzo = mascota.tiron?.isRunning() ? Math.sin(Math.PI * mascota.tiron.time / mascota.tiron.getClip().duration) : 0;
-    const cejas = Math.max(esfuerzo, habla * 0.45);           // también las levanta un poco al hablar
+    const cejas = esfuerzo;
     mascota.cejas.forEach((c, i) => { E.set(0, 0, (i ? 1 : -1) * cejas * 0.16); c.quaternion.copy(mascota.cejasBase[i]).multiply(Q.setFromEuler(E)); });
     // parpadeo de las lámparas
     parpadeo -= dt;
-    let luz = 2 + Math.sin(t * 1.7) * 0.15 + esfuerzo * 1.5 + habla * (0.35 + 0.35 * Math.sin(t * 17));   // los ojos laten mientras habla
+    let luz = 2 + Math.sin(t * 1.7) * 0.15 + esfuerzo * 1.5;
     if (parpadeo < 0.13) luz *= 0.08;
     if (parpadeo < 0) parpadeo = 2.8 + Math.random() * 3.5;
     matFondoOjo.color.setScalar(luz * 0.55); matPupila.color.setScalar(luz * 0.6);
@@ -344,10 +328,6 @@ export default async function iniciar(canvas) {
       giroPieza += (objetivo - giroPieza) * (1 - Math.exp(-dt * 2.5));
       pieza.rotation.y = giroPieza;
       renderer.render(scene, camera);
-      if (mascota.casco) {                                       // el bocadillo sale de encima del casco
-        (mascota.silueta ?? mascota.casco).getWorldPosition(cab); cab.y += 0.2 * MASCOTA.escala; cab.project(camera);
-        habla = voz.cuadro(dt, (cab.x + 1) / 2 * canvas.clientWidth, (1 - cab.y) / 2 * canvas.clientHeight);
-      }
     }
   });
 }

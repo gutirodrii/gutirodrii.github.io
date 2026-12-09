@@ -1,6 +1,6 @@
 // Renderiza la imagen fija de cada escena 3D en web/assets/escenas/: <mundo>.jpg (escritorio) y <mundo>-movil.jpg.
 // Es lo que ven los dispositivos que no cargan el 3D, y lo que se ve mientras el 3D se descarga.
-// Hay que volver a ejecutarlo cuando cambie una escena o el progreso de un proyecto en datos/estado.json.
+// Hay que volver a ejecutarlo cuando cambie una escena.
 //
 //   npm run servir      (en otra terminal)
 //   npm run escenas     [-- http://127.0.0.1:8090]

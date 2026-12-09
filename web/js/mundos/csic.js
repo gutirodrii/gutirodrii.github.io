@@ -7,12 +7,9 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { params, reducido, crearRenderer, fondoPagina, cargadorTexturas, materialEscaneado, materialMascota, rutaMascota,
          degradado, cargarCielo, seguirPuntero, alTocar, encuadre, bucle } from '../escena.js';
-import { crearVoz, leerEstado, tamano, matSilueta, silueta } from '../vivo.js';
 
 export default async function iniciar(canvas) {
   const AMBAR = 0xE0A040;
-  const voz = crearVoz({ id: 'csic', canvas });
-  const PROGRESO = THREE.MathUtils.clamp(params.has('progreso') ? Number(params.get('progreso')) : ((await leerEstado('csic'))?.progreso ?? 1), 0, 1);
 
   const renderer = crearRenderer(canvas, { fondo: fondoPagina() });
 
@@ -115,7 +112,7 @@ export default async function iniciar(canvas) {
     const Y = f => h * (1 - f);                                  // fracción de altura desde abajo → píxel
     x.fillStyle = '#f5f4ef'; x.fillRect(0, 0, w, h);
     for (let k = 0; k < 9000; k++) { const v = 228 + azar() * 22; x.fillStyle = `rgba(${v | 0},${v | 0},${(v - 2) | 0},.5)`; x.fillRect(azar() * w, azar() * h, 1.4, 1.4); }
-    const frente = PLACA.origen + (PLACA.meta - PLACA.origen) * PROGRESO;
+    const frente = PLACA.meta;                                  // la placa ya ha corrido entera
     // la parte mojada: el gel se vuelve algo más gris y translúcido, con el frente un poco irregular
     x.save();
     x.beginPath(); x.moveTo(0, h);
@@ -241,13 +238,7 @@ export default async function iniciar(canvas) {
     });
     raiz.position.set(MASCOTA.x, 0, MASCOTA.z);
     raiz.rotation.y = MASCOTA.giro;
-    if (PROGRESO < 1) {
-      const s = silueta(raiz, matSilueta(AMBAR, 0.17));
-      s.scale.setScalar(MASCOTA.escala);
-      pieza.add(s);
-      mascota.silueta = s.getObjectByName('cabeza');
-    }
-    mascota.escala = MASCOTA.escala * tamano(PROGRESO);
+    mascota.escala = MASCOTA.escala;
     raiz.scale.setScalar(mascota.escala);
     pieza.add(raiz);
     mascota.raiz = raiz;
@@ -298,11 +289,11 @@ export default async function iniciar(canvas) {
 
   /* ── Vida ────────────────────────────────────────────── */
   const puntero = seguirPuntero(canvas);
-  alTocar(canvas, camera, () => mascota.raiz, () => { voz.decir(); mirarPlaca(); });
+  alTocar(canvas, camera, () => mascota.raiz, () => mirarPlaca());
 
   // cada cierto tiempo mira la placa que lleva en la mano, como quien comprueba cómo ha corrido
   const consulta = { t: -1, dur: 3.2 }, Q = new THREE.Quaternion(), E = new THREE.Euler();
-  let proxima = 9, parpadeo = 2.5, habla = 0;
+  let proxima = 9, parpadeo = 2.5;
   function mirarPlaca() { if (!reducido && consulta.t < 0) consulta.t = 0; }
   const suave = x => { x = THREE.MathUtils.clamp(x, 0, 1); return x * x * (3 - 2 * x); };
   const cab = new THREE.Vector3();
@@ -331,12 +322,11 @@ export default async function iniciar(canvas) {
     for (const p of pupilas) { p.position.x += (mx - p.position.x) * ko; p.position.z += (-my - p.position.z) * ko; }
     const k = 1 - Math.exp(-dt * 5);
     mascota.giro += (yaw - mascota.giro) * k; mascota.cabeceo += (pitch - mascota.cabeceo) * k;
-    const asiente = reducido ? 0 : habla * Math.max(0, Math.sin(t * 8.5)) * 0.045;
-    mascota.cabeza.rotation.set(mascota.cabeceo + asiente, mascota.giro, 0, 'YXZ');
-    const cejas = habla * 0.45 - m * 0.3;
+    mascota.cabeza.rotation.set(mascota.cabeceo, mascota.giro, 0, 'YXZ');
+    const cejas = -m * 0.3;
     mascota.cejas.forEach((c, i) => { E.set(0, 0, (i ? 1 : -1) * cejas * 0.16); c.quaternion.copy(mascota.cejasBase[i]).multiply(Q.setFromEuler(E)); });
     parpadeo -= dt;
-    let luz = 2 + Math.sin(t * 1.7) * 0.15 + habla * (0.35 + 0.35 * Math.sin(t * 17));
+    let luz = 2 + Math.sin(t * 1.7) * 0.15;
     if (parpadeo < 0.13) luz *= 0.08;
     if (parpadeo < 0) parpadeo = 2.8 + Math.random() * 3.5;
     matFondoOjo.color.setScalar(luz * 0.5); matPupila.color.setScalar(luz * 0.55);
@@ -354,10 +344,6 @@ export default async function iniciar(canvas) {
       pieza.rotation.y = giro;
       vida(dt, t);
       renderer.render(scene, camera);
-      if (mascota.cabeza) {
-        (mascota.silueta ?? mascota.cabeza).getWorldPosition(cab); cab.y += 0.3 * MASCOTA.escala; cab.project(camera);
-        habla = voz.cuadro(dt, (cab.x + 1) / 2 * canvas.clientWidth, (1 - cab.y) / 2 * canvas.clientHeight);
-      }
     }
   });
 }

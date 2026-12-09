@@ -5,14 +5,8 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { params, reducido, crearRenderer, fondoPagina, cargadorTexturas, materialEscaneado, materialMascota, rutaMascota,
          degradado, cargarCielo, seguirPuntero, alTocar, encuadre, bucle } from '../escena.js';
-import { crearVoz, leerEstado, tamano, matSilueta, silueta } from '../vivo.js';
 
 export default async function iniciar(canvas) {
-  const voz = crearVoz({ id: 'kurtenglass', canvas });       // la mascota cuenta cómo va el ERP
-  // Cuánto le falta: de 0 (recién empezado) a 1 (versión estable en producción, solo mantenimiento). Sale de estado.json.
-  // La mascota mide según eso, el paquete tiene las hojas que ya hay, y lo que falta se ve como silueta.
-  const PROGRESO = params.has('progreso') ? Number(params.get('progreso')) : ((await leerEstado('kurtenglass'))?.progreso ?? 1);
-  const matFalta = matSilueta(0x86CDB0, 0.32);
 
   const renderer = crearRenderer(canvas, { fondo: fondoPagina() });   // opaco y del color de la página: el vidrio necesita algo detrás
 
@@ -146,18 +140,8 @@ export default async function iniciar(canvas) {
 
   function paquete(lado, total) {
     const g = new THREE.Group();
-    const hojas = Math.max(1, Math.round(total * PROGRESO));
+    const hojas = total;
     const grueso = hojas * (HOJA.grueso + HOJA.hueco);
-    // las hojas que faltan: el volumen que ocupará el paquete entero, solo en contorno
-    if (hojas < total) {
-      const falta = (total - hojas) * (HOJA.grueso + HOJA.hueco);
-      const caja = new THREE.BoxGeometry(HOJA.ancho, HOJA.alto, falta).translate(0, 0, grueso + falta / 2);
-      const hueco = new THREE.Mesh(caja, matFalta);
-      hueco.renderOrder = 2;
-      const aristas = new THREE.LineSegments(new THREE.EdgesGeometry(caja),
-        new THREE.LineBasicMaterial({ color: 0x86CDB0, transparent: true, opacity: 0.45, depthWrite: false }));
-      g.add(hueco, aristas);
-    }
     // el bloque de caras (transmisión): solo delante y detrás
     const caras = new THREE.Mesh(new THREE.BoxGeometry(HOJA.ancho, HOJA.alto, grueso),
       [invisible, invisible, invisible, invisible, matCaraVidrio, matCaraVidrio]);
@@ -283,14 +267,7 @@ export default async function iniciar(canvas) {
     });
     raiz.position.set(MASCOTA.x, 0, MASCOTA.z);
     raiz.rotation.y = MASCOTA.giro;
-    // la silueta de cómo será terminada, a tamaño completo; dentro, la mascota de hoy
-    if (PROGRESO < 1) {
-      const s = silueta(raiz, matSilueta(0x86CDB0, 0.38));
-      s.scale.setScalar(MASCOTA.escala);
-      pieza.add(s);
-      mascota.silueta = s.getObjectByName('cabeza');
-    }
-    mascota.escala = MASCOTA.escala * tamano(PROGRESO);
+    mascota.escala = MASCOTA.escala;
     raiz.scale.setScalar(mascota.escala);
     pieza.add(raiz);
     mascota.raiz = raiz;
@@ -352,19 +329,19 @@ export default async function iniciar(canvas) {
 
   /* ── Vida: la pieza gira apenas con el puntero; los reflejos corren por el vidrio ── */
   const puntero = seguirPuntero(canvas);
-  // tocar la mascota: pasa a la frase siguiente y mira la tablet
-  alTocar(canvas, camera, () => mascota.raiz, () => { voz.decir(); mirarTablet(); });
+  // tocar la mascota: mira la tablet
+  alTocar(canvas, camera, () => mascota.raiz, () => mirarTablet());
 
-  // "en uso": cada cierto tiempo baja la vista a la tablet, como quien consulta un pedido, y la pantalla se aviva
+  // cada cierto tiempo baja la vista a la tablet, como quien consulta un pedido, y la pantalla se aviva
   const consulta = { t: -1, dur: 3.4 }, Q = new THREE.Quaternion(), E = new THREE.Euler();
-  let proxima = 9, parpadeo = 2.5, habla = 0;
+  let proxima = 9, parpadeo = 2.5;
   function mirarTablet() { if (!reducido && consulta.t < 0) consulta.t = 0; }
   const suave = x => { x = THREE.MathUtils.clamp(x, 0, 1); return x * x * (3 - 2 * x); };
   const cab = new THREE.Vector3();
   function vida(dt, t) {
     if (!mascota.raiz) return;
     mascota.raiz.scale.y = mascota.escala * (1 + Math.sin(t * 1.4) * 0.003);       // respira, muy poco
-    if (voz?.estado === 'en-uso' && !reducido) { proxima -= dt; if (proxima < 0) { mirarTablet(); proxima = 14 + Math.random() * 8; } }
+    if (!reducido) { proxima -= dt; if (proxima < 0) { mirarTablet(); proxima = 14 + Math.random() * 8; } }
     let m = 0;
     if (consulta.t >= 0) {
       consulta.t += dt;
@@ -386,14 +363,13 @@ export default async function iniciar(canvas) {
     for (const p of pupilas) { p.position.x += (mx - p.position.x) * ko; p.position.z += (-my - p.position.z) * ko; }
     const k = 1 - Math.exp(-dt * 5);
     mascota.giro += (yaw - mascota.giro) * k; mascota.cabeceo += (pitch - mascota.cabeceo) * k;
-    const asiente = reducido ? 0 : habla * Math.max(0, Math.sin(t * 8.5)) * 0.045;     // asiente con cada golpe de voz
-    mascota.cabeza.rotation.set(mascota.cabeceo + asiente, mascota.giro, 0, 'YXZ');
-    // cejas: arriba al hablar, un poco fruncidas mientras lee
-    const cejas = habla * 0.45 - m * 0.35;
+    mascota.cabeza.rotation.set(mascota.cabeceo, mascota.giro, 0, 'YXZ');
+    // cejas: un poco fruncidas mientras lee
+    const cejas = -m * 0.35;
     mascota.cejas.forEach((c, i) => { E.set(0, 0, (i ? 1 : -1) * cejas * 0.16); c.quaternion.copy(mascota.cejasBase[i]).multiply(Q.setFromEuler(E)); });
     matPantalla.emissiveIntensity = 0.8 + m * 0.5;
     parpadeo -= dt;
-    let luz = 2 + Math.sin(t * 1.7) * 0.15 + habla * (0.35 + 0.35 * Math.sin(t * 17));   // los ojos laten mientras habla
+    let luz = 2 + Math.sin(t * 1.7) * 0.15;
     if (parpadeo < 0.13) luz *= 0.08;
     if (parpadeo < 0) parpadeo = 2.8 + Math.random() * 3.5;
     matFondoOjo.color.setScalar(luz * 0.5); matPupila.color.setScalar(luz * 0.55);
@@ -411,10 +387,6 @@ export default async function iniciar(canvas) {
       pieza.rotation.y = giro;
       vida(dt, t);
       renderer.render(scene, camera);
-      if (mascota.cabeza) {                                      // el bocadillo sale de encima de la cabeza, o de su silueta
-        (mascota.silueta ?? mascota.cabeza).getWorldPosition(cab); cab.y += 0.3 * MASCOTA.escala; cab.project(camera);
-        habla = voz.cuadro(dt, (cab.x + 1) / 2 * canvas.clientWidth, (1 - cab.y) / 2 * canvas.clientHeight);
-      }
     }
   });
 }
