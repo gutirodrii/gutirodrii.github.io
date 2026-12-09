@@ -48,8 +48,8 @@ Cada tipo de cosa tiene su formato, y no van todas en el mismo molde:
 - **Apertura**: tú, con el retrato en relieve.
 - **RAIL Consulting**: tu empresa. Una pieza 3D grande con el texto encima.
 - **Clientes**: los mundos de cada cliente, de dos en dos, con el texto debajo. La mascota representa al cliente y crece con su proyecto.
-- **Trayectoria**: trabajo y estudios. Solo texto, sin escenas ni mascotas.
-- **Código abierto**: sin mascotas. Un menú con las apps en Rust; cada una enseña qué es, cómo va (de `estado.json`) y su repo cuando sea público. Los iconos salen de `marca/guti/png/` (64, 256 y 512 px, en `web/assets/apps/`). Las capturas de cada app entran cuando las haya.
+- **Trayectoria**: cargos y estudios con sus fechas, de lo más reciente a lo más antiguo. Sin escenas ni mascotas, y sin repetir la bio de la apertura.
+- **Código abierto**: sin mascotas. Un menú con las apps en Rust; cada una enseña qué es, cómo va (de `estado.json`) y su repo cuando sea público. Los iconos salen de `marca/guti/png/` (64, 256 y 512 px, en `web/assets/apps/`). Debajo de cada ficha va una demo de la app hecha en HTML con datos inventados, nunca capturas reales (la de gutishell: `web/js/demo-gutishell.js`).
 - **Hackathons**: una línea por entrada.
 
 ## Escenas: 3D o imagen fija

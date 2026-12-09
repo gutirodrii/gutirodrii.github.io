@@ -4,6 +4,9 @@
 import { chromium } from 'playwright';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 const web = fileURLToPath(new URL('../web/', import.meta.url));
 const base = 'http://127.0.0.1:8090/';
@@ -31,7 +34,10 @@ async function foto(html, ancho, alto, ruta, tipo = 'png') {
   await p.screenshot({ path: ruta, type: tipo, omitBackground: tipo === 'png', ...(tipo === 'jpeg' ? { quality: 86 } : {}) });
   await p.close();
 }
-for (const lado of [16, 32, 48]) await foto(icono(lado), lado, lado, `${web}assets/favicon-${lado}.png`);
+// los de 16 y 48 px solo sirven para montar el .ico: van a una carpeta temporal
+const tmp = mkdtempSync(join(tmpdir(), 'iconos-'));
+for (const lado of [16, 48]) await foto(icono(lado), lado, lado, join(tmp, `favicon-${lado}.png`));
+await foto(icono(32), 32, 32, `${web}assets/favicon-32.png`);
 await foto(icono(180), 180, 180, `${web}assets/apple-touch-icon.png`);
 await foto(og, 1200, 630, `${web}assets/compartir.jpg`, 'jpeg');
 await b.close();
@@ -40,8 +46,8 @@ await b.close();
 execFileSync('python3', ['-I', '-c', `
 import sys
 from PIL import Image
-d = sys.argv[1]
-im = [Image.open(d + f'assets/favicon-{n}.png') for n in (16, 32, 48)]
+d, t = sys.argv[1], sys.argv[2]
+im = [Image.open(t + '/favicon-16.png'), Image.open(d + 'assets/favicon-32.png'), Image.open(t + '/favicon-48.png')]
 im[2].save(d + 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)], append_images=im[:2])
-`, web]);
+`, web, tmp]);
 console.log('hecho');
