@@ -17,6 +17,7 @@
 <script type="importmap">{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
 <script type="module" src="js/principal.js"></script>
 <script type="module" src="js/apps.js"></script>
+<script type="module" src="js/demo-gutishell.js"></script>
 </head>
 <body>
 
@@ -102,13 +103,77 @@
       <button role="tab" id="t-gutiaiusage" aria-controls="p-gutiaiusage" aria-selected="false" tabindex="-1"><img src="assets/apps/gutiaiusage-64.png" alt="" width="32" height="32">gutiAIUSAGE</button>
     </div>
     <!-- cada ficha: su icono (marca/guti), qué es, el dato que la distingue, cómo va (de datos/estado.json)
-         y el repo cuando sea público. Debajo, una captura real de la app cuando la haya (figure.captura). -->
+         y el repo cuando sea público. Debajo, una demo de la app hecha en HTML con datos inventados (figure.demo). -->
     <article class="app" role="tabpanel" id="p-gutishell" aria-labelledby="t-gutishell" data-app="gutishell">
       <img class="icono" src="assets/apps/gutishell-256.png" srcset="assets/apps/gutishell-512.png 2x" alt="Icono de gutishell" width="168" height="168" loading="lazy" decoding="async">
       <p class="que">Una terminal pensada para trabajar con agentes de código, como Claude Code o Codex.</p>
       <p class="detalle">Dibuja directamente con Metal, sin Electron ni WebView. Con una ventana Retina a pantalla completa ocupa unos 55–60&nbsp;MB de memoria; Warp, unos 900&nbsp;MB.</p>
       <p class="estado" data-estado>Ya funciona. Falta publicarla.</p>
-      <figure class="captura"><img src="assets/apps/gutishell-captura-900.webp" srcset="assets/apps/gutishell-captura-900.webp 900w, assets/apps/gutishell-captura-1600.webp 1600w" sizes="(max-width:900px) 100vw, 1100px" alt="gutishell con siete sesiones de Claude Code abiertas, agrupadas por proyecto en la barra lateral" width="1600" height="1056" loading="lazy" decoding="async"></figure>
+      <figure class="demo" data-demo="gutishell" aria-label="Demo de gutishell, con proyectos y sesiones inventados">
+        <div class="gs">
+          <div class="gs-lado">
+            <div class="gs-luces" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="gs-nueva" aria-hidden="true"><span>＋&nbsp; New session</span><kbd>⌘T</kbd></div>
+            <div class="gs-filtro" aria-hidden="true"><span class="si">All 5</span><span>Waiting 3</span><span>Working 1</span></div>
+            <div class="gs-lista">
+              <p class="gs-proy"><span>tienda-web</span><span>2 open</span></p>
+              <button class="gs-sesion" data-s="0" aria-pressed="true"><span class="gs-ico vivo" aria-hidden="true">✱</span><span class="gs-tit">Paginación del catálogo</span><span class="gs-hace">1m</span><span class="gs-est trabaja">Working</span><span class="gs-rama trabaja">feat/paginacion</span></button>
+              <button class="gs-sesion" data-s="1" aria-pressed="false"><span class="gs-ico" aria-hidden="true">✱</span><span class="gs-tit">Revisar el checkout</span><span class="gs-hace">12m</span><span class="gs-est">Waiting for you</span><span class="gs-rama">main</span></button>
+              <p class="gs-proy"><span>api-reservas</span><span>1 ready · 3 open</span></p>
+              <button class="gs-sesion" data-s="2" aria-pressed="false"><span class="gs-ico" aria-hidden="true">✱</span><span class="gs-tit">Tests de cancelación</span><span class="gs-hace">3h</span><span class="gs-est">Waiting for you</span><span class="gs-rama">main</span></button>
+              <button class="gs-sesion" data-s="4" aria-pressed="false"><span class="gs-ico" aria-hidden="true">✱</span><span class="gs-tit">Cliente HTTP v2</span><span class="gs-hace">2d</span><span class="gs-est hecho">Done</span><span class="gs-rama">main</span></button>
+              <p class="gs-proy"><span>docs</span><span>1 open</span></p>
+              <button class="gs-sesion" data-s="3" aria-pressed="false"><span class="gs-ico" aria-hidden="true">✱</span><span class="gs-tit">Guía de instalación</span><span class="gs-hace">1d</span><span class="gs-est">Waiting for you</span><span class="gs-rama">main</span></button>
+            </div>
+            <p class="gs-pie" aria-hidden="true">gutishell · 58 MB · 5 sessions</p>
+          </div>
+          <div class="gs-centro">
+            <div class="gs-pestanas" aria-hidden="true">
+              <span class="gs-pestana si" data-s="0">✱ Paginación…</span><span class="gs-pestana" data-s="1">✱ Revisar…</span><span class="gs-pestana" data-s="2">✱ Tests…</span><span class="gs-pestana" data-s="4">✱ Cliente…</span><span class="gs-pestana" data-s="3">✱ Guía…</span><span class="gs-mas">+</span>
+            </div>
+            <div class="gs-term">
+              <div class="gs-salida" data-s="0">
+                <p class="l orden">❯ Añade paginación al listado de productos: 24 por página y la página en la URL.</p>
+                <p class="l"><b>●</b> Leo 3 archivos</p>
+                <p class="l sub">src/catalogo/Listado.tsx · src/api/productos.ts · src/rutas.ts</p>
+                <p class="l"><b>●</b> Edito src/api/productos.ts <span class="mas">+18</span> <span class="menos">−4</span></p>
+                <p class="l"><b>●</b> Edito src/catalogo/Listado.tsx <span class="mas">+42</span> <span class="menos">−11</span></p>
+                <p class="l"><b>●</b> Añado ?p= a la ruta del catálogo <span class="mas">+6</span> <span class="menos">−1</span></p>
+                <p class="l gira"><span class="gs-gira" aria-hidden="true">⠋</span> Ejecutando los tests… <span class="gs-seg">14</span>s</p>
+              </div>
+              <div class="gs-salida" data-s="1" hidden>
+                <p class="l orden">❯ Revisa el flujo de pago y dime qué falla con los cupones.</p>
+                <p class="l"><b>●</b> Leo src/checkout/Resumen.tsx y src/checkout/cupones.ts</p>
+                <p class="l"><b>●</b> El descuento se aplica dos veces si el cupón se mete antes de elegir el envío.</p>
+                <p class="l sub">Propongo calcularlo una sola vez, en cupones.ts.</p>
+                <p class="l pide">? ¿Aplico el cambio? (s/n)</p>
+              </div>
+              <div class="gs-salida" data-s="2" hidden>
+                <p class="l orden">❯ Escribe tests para el endpoint de cancelar reservas.</p>
+                <p class="l"><b>●</b> Creo tests/reservas/cancelar.test.ts <span class="mas">+64</span></p>
+                <p class="l"><b>●</b> Ejecuto los tests</p>
+                <p class="l sub"><span class="mas">8 pasados</span> · <span class="menos">1 fallido</span>: cancelar_reserva_pasada esperaba 409 y recibió 200</p>
+                <p class="l pide">? El endpoint deja cancelar reservas ya pasadas. ¿Lo corrijo o es intencionado?</p>
+              </div>
+              <div class="gs-salida" data-s="3" hidden>
+                <p class="l orden">❯ Redacta la guía de instalación a partir del README.</p>
+                <p class="l"><b>●</b> Leo README.md y package.json</p>
+                <p class="l"><b>●</b> Escribo docs/instalacion.md <span class="mas">+57</span></p>
+                <p class="l pide">? ¿La publico también en inglés?</p>
+              </div>
+              <div class="gs-salida" data-s="4" hidden>
+                <p class="l orden">❯ Migra el cliente HTTP a la versión 2.</p>
+                <p class="l"><b>●</b> Edito 6 archivos <span class="mas">+88</span> <span class="menos">−102</span></p>
+                <p class="l"><b>●</b> Ejecuto los tests</p>
+                <p class="l sub"><span class="mas">46 pasados</span>, 0 fallidos</p>
+                <p class="l hecho">✓ Hecho. El comportamiento no cambia.</p>
+              </div>
+            </div>
+            <div class="gs-entrada" aria-hidden="true">❯ <span class="gs-cursor"></span></div>
+            <p class="gs-estado" aria-hidden="true">tienda-web · feat/paginacion</p>
+          </div>
+        </div>
+      </figure>
     </article>
     <article class="app" role="tabpanel" id="p-gutifinder" aria-labelledby="t-gutifinder" data-app="gutifinder">
       <img class="icono" src="assets/apps/gutifinder-256.png" srcset="assets/apps/gutifinder-512.png 2x" alt="Icono de gutifinder" width="168" height="168" loading="lazy" decoding="async">
