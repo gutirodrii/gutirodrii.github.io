@@ -73,4 +73,4 @@ El favicon (`web/favicon.ico`, `web/assets/favicon-*.png`, `apple-touch-icon.png
 
 ## Publicar
 
-Todavía no se publica. El flujo `.github/workflows/publicar.yml` sube `web/` a GitHub Pages y por ahora solo se lanza a mano. Antes de usarlo hay que hacer público el repo y activar Pages.
+Publicada en https://gutirodrii.github.io. El flujo `.github/workflows/publicar.yml` sube `web/` a GitHub Pages cada vez que llega a `main` un cambio en `web/`; también se puede lanzar a mano desde Actions.
