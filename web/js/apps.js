@@ -1,6 +1,4 @@
-// Código abierto: el menú de apps. Enseña la ficha de la app elegida y le pone su estado de datos/estado.json
-// (la primera frase de 'dice'). Sin JS se ven todas las fichas seguidas. Si una app tiene 'repo' en estado.json,
-// su ficha enlaza al repositorio; mientras el código sea privado, no hay enlace.
+// Código abierto: el menú de apps. Enseña la ficha de la app elegida; sin JS se ven todas las fichas seguidas.
 const raiz = document.querySelector('[data-apps]');
 if (raiz) {
   const pestanas = [...raiz.querySelectorAll('[role="tab"]')];
@@ -24,16 +22,4 @@ if (raiz) {
   });
   elegir(0);
   raiz.classList.add('listo');
-
-  const estado = await fetch(new URL('../datos/estado.json', import.meta.url), { cache: 'no-cache' }).then(r => r.json()).catch(() => ({}));
-  for (const ficha of fichas) {
-    const e = estado[ficha.dataset.app];
-    if (!e) continue;
-    const frase = e.dice?.[0];
-    if (frase) ficha.querySelector('[data-estado]').textContent = typeof frase === 'string' ? frase : frase.t;
-    if (e.repo) {
-      const a = Object.assign(document.createElement('a'), { className: 'repo', href: e.repo, textContent: 'Ver el código →' });
-      ficha.insertBefore(a, ficha.querySelector('.demo'));   // el enlace va antes de la demo, si la hay
-    }
-  }
 }

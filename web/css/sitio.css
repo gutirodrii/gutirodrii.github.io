@@ -59,7 +59,8 @@ h2 { font-size:clamp(42px,4.6vw,70px); line-height:.92; letter-spacing:-.045em; 
 
 /* ── Trayectoria: cargos y fechas, de lo más reciente a lo más antiguo, sin escenas ── */
 .trayectoria { padding:170px var(--pad) 0; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2.4fr); column-gap:clamp(32px,4vw,72px); align-items:start; }
-.trayectoria h2 { position:sticky; top:48px; }            /* acompaña al scroll mientras dura la lista */
+.trayectoria h2 { position:sticky; top:48px; }            /* sin JS: se queda arriba mientras dura la lista */
+.trayectoria.sigue h2 { position:relative; top:auto; will-change:transform; }   /* con JS: js/trayectoria.js */
 .hitos { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:40px; max-width:52em; }
 .hitos li { display:grid; grid-template-columns:minmax(0,11em) minmax(0,1fr); column-gap:32px; align-items:baseline; }
 .hitos .cuando { font-size:16px; line-height:1.4; color:var(--mute); }
@@ -92,8 +93,6 @@ h2 { font-size:clamp(42px,4.6vw,70px); line-height:.92; letter-spacing:-.045em; 
 .app .que { font-size:22px; line-height:1.34; letter-spacing:-.012em; }
 .app .que, .app .detalle { max-width:40em; }
 .app .detalle { margin-top:14px; font-size:16px; line-height:1.55; color:var(--mute); }
-.app .estado { margin-top:18px; font-size:16px; font-weight:500; color:var(--aluminio); }
-.app .estado:empty { display:none; }
 .app .repo { justify-self:start; margin-top:18px; font-size:17px; font-weight:500; }
 
 /* ── Hackathons: ligero, una línea por entrada ── */
@@ -153,7 +152,7 @@ h2 { font-size:clamp(42px,4.6vw,70px); line-height:.92; letter-spacing:-.045em; 
   .pareja { grid-template-columns:1fr; row-gap:64px; }
   .cliente .escena { margin:0 -20px; }
   .trayectoria { grid-template-columns:1fr; row-gap:28px; }
-  .trayectoria h2 { position:static; }
+  .trayectoria h2, .trayectoria.sigue h2 { position:static; transform:none !important; }
   .hitos { gap:30px; }
   .hitos li { grid-template-columns:1fr; row-gap:4px; }
   .apps-menu { gap:10px 24px; }

@@ -27,6 +27,7 @@
 <script type="module" src="js/apps.js"></script>
 <script type="module" src="js/demo-gutishell.js"></script>
 <script type="module" src="js/contacto.js"></script>
+<script type="module" src="js/trayectoria.js"></script>
 </head>
 <body>
 
@@ -104,7 +105,7 @@
   </ol>
 </section>
 
-<!-- Tu entorno de código abierto: sin mascotas. Un menú de apps; cada una trae su descripción, su estado y su repo -->
+<!-- Tu entorno de código abierto: sin mascotas. Un menú de apps; cada una trae su descripción, su demo y su repo -->
 <section class="abierto" id="codigo-abierto" aria-labelledby="abierto-t">
   <div class="cabeza">
     <h2 id="abierto-t">Código abierto</h2>
@@ -118,13 +119,12 @@
       <button role="tab" id="t-gutimail" aria-controls="p-gutimail" aria-selected="false" tabindex="-1"><img src="assets/apps/gutimail-64.png" alt="" width="32" height="32">gutimail</button>
       <button role="tab" id="t-gutiaiusage" aria-controls="p-gutiaiusage" aria-selected="false" tabindex="-1"><img src="assets/apps/gutiaiusage-64.png" alt="" width="32" height="32">gutiAIUSAGE</button>
     </div>
-    <!-- cada ficha: su icono (marca/guti), qué es, el dato que la distingue, cómo va (de datos/estado.json)
-         y el repo cuando sea público. Debajo, una demo de la app hecha en HTML con datos inventados (figure.demo). -->
+    <!-- cada ficha: su icono (marca/guti), qué es y el dato que la distingue. Cuando su código sea público, un
+         <a class="repo" href="…">Ver el código →</a> después de .detalle. Debajo, una demo de la app hecha en HTML con datos inventados (figure.demo). -->
     <article class="app" role="tabpanel" id="p-gutishell" aria-labelledby="t-gutishell" data-app="gutishell">
       <img class="icono" src="assets/apps/gutishell-256.png" srcset="assets/apps/gutishell-512.png 2x" alt="Icono de gutishell" width="168" height="168" loading="lazy" decoding="async">
       <p class="que">Una terminal pensada para trabajar con agentes de código, como Claude Code o Codex.</p>
       <p class="detalle">Dibuja directamente con Metal, sin Electron ni WebView. Con una ventana Retina a pantalla completa ocupa unos 55–60&nbsp;MB de memoria; Warp, unos 900&nbsp;MB.</p>
-      <p class="estado" data-estado>Ya funciona y la uso cada día. Falta publicarla.</p>
       <figure class="demo" data-demo="gutishell" aria-label="Demo de gutishell, con proyectos y sesiones inventados">
         <div class="gs">
           <div class="gs-lado">
@@ -195,19 +195,16 @@
       <img class="icono" src="assets/apps/gutifinder-256.png" srcset="assets/apps/gutifinder-512.png 2x" alt="Icono de gutifinder" width="168" height="168" loading="lazy" decoding="async">
       <p class="que">Un explorador de archivos para sustituir al Finder en el día a día.</p>
       <p class="detalle">Dibuja en un grafo cómo están organizadas tus carpetas y dónde se va el espacio, busca mientras escribes sobre un índice que se mantiene al día y deshace cualquier operación.</p>
-      <p class="estado" data-estado></p>
     </article>
     <article class="app" role="tabpanel" id="p-gutimail" aria-labelledby="t-gutimail" data-app="gutimail">
       <img class="icono" src="assets/apps/gutimail-256.png" srcset="assets/apps/gutimail-512.png 2x" alt="Icono de gutimail" width="168" height="168" loading="lazy" decoding="async">
       <p class="que">Un cliente de correo para macOS, rápido y ligero, con IA integrada.</p>
       <p class="detalle">Será de código abierto, con licencia MIT, cuando salga su primera versión.</p>
-      <p class="estado" data-estado></p>
     </article>
     <article class="app" role="tabpanel" id="p-gutiaiusage" aria-labelledby="t-gutiaiusage" data-app="gutiaiusage">
       <img class="icono" src="assets/apps/gutiaiusage-256.png" srcset="assets/apps/gutiaiusage-512.png 2x" alt="Icono de gutiAIUSAGE" width="168" height="168" loading="lazy" decoding="async">
       <p class="que">Una app de la barra de menús que enseñará cuánto uso la IA y cuánto me cuesta.</p>
       <p class="detalle">Una app en Swift con el núcleo en Rust, en un solo proceso. Leerá los registros locales de las herramientas de IA y las APIs de los proveedores. El nombre es provisional.</p>
-      <p class="estado" data-estado></p>
     </article>
   </div>
 </section>

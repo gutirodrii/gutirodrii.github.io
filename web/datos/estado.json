@@ -1,5 +1,5 @@
 {
-  "_nota": "Estado de cada proyecto. 'progreso' va de 0 a 1: 1 es una versión estable y final en producción con la que solo queda mantenimiento mensual. La mascota mide según el progreso y la escena muestra lo que falta como silueta. En 'dice', {p} se cambia por el porcentaje. 'borrador': true hasta que David lo confirme. Aquí solo están los proyectos publicados en la web; los que se preparan en disenos/ entran al aprobarse.",
+  "_nota": "Estado de cada proyecto. 'progreso' va de 0 a 1: 1 es una versión estable y final en producción con la que solo queda mantenimiento mensual. La mascota mide según el progreso y la escena muestra lo que falta como silueta. En 'dice', {p} se cambia por el porcentaje. 'borrador': true hasta que David lo confirme. Aquí solo están los proyectos con mascota en la web (RAIL y clientes); las apps de Código abierto no tienen.",
   "actualizado": "2026-12-09",
   "rail": {
     "estado": "entera",
@@ -35,12 +35,16 @@
     },
     "dice": [
       {
-        "t": "En producción desde marzo. Ahora se está asentando.",
-        "fuente": "kurtenglass-erp 2026-03-09; MVP2-kurtenglass, servidor en producción el 2026-03-24"
+        "t": "Cada pedido sale con sus hojas de corte, su lacado y las compras que necesita.",
+        "fuente": "áreas 'taller: cortes y lacado' y 'compras' del ERP; herramientas hoja_cortes, hoja_lacado y demanda del MCP de Kurtenglass"
       },
       {
-        "t": "Nueve de sus diez áreas ya están en producción. La intranet está entrando.",
-        "fuente": "areas: 9 a 0,8 (en producción), intranet y jornada a 0,5"
+        "t": "Dirección ve lo que cuesta de verdad cada expediente.",
+        "fuente": "área 'dirección: costes'; herramientas costes_expediente y costes_resumen"
+      },
+      {
+        "t": "En producción desde marzo, y todavía se está afinando.",
+        "fuente": "servidor en producción el 2026-03-24; nueve áreas a 0,8 (en producción, aún cambian)"
       }
     ]
   },
@@ -61,61 +65,12 @@
     },
     "dice": [
       {
-        "t": "La web nueva ya está en su servidor. Falta abrirla al público.",
-        "fuente": "csic-web gutiline: GUT-126 hecho, GUT-127 pendiente; www.pigmentos.csic.es muestra 'Web en construcción' el 2026-12-08"
+        "t": "Su equipo, sus proyectos y sus publicaciones, en español y en inglés.",
+        "fuente": "secciones de la web: equipo, proyectos, publicaciones; bilingüe"
       },
       {
-        "t": "Antes de abrirla, falta conectar Proyectos al gestor.",
-        "fuente": "csic-web gutiline: GUT-145 pendiente"
-      }
-    ]
-  },
-  "gutishell": {
-    "estado": "en-obra",
-    "progreso": 0.5,
-    "borrador": true,
-    "_progreso": "Para una app propia, 'producción' es una versión publicada que otros puedan instalar. Mismo criterio que el resto: 0,5 hecha y en uso pero sin publicar. gutishell funciona y está instalada (~/Applications/Gutishell.app), con sus 13 issues cerrados, pero el repo no tiene remoto: no está publicada. Último cambio el 2026-11-24.",
-    "dice": [
-      {
-        "t": "Ya funciona y la uso cada día. Falta publicarla.",
-        "fuente": "Gutishell.app instalada y en uso (captura de David, 2026-12-09); repo sin remoto"
-      }
-    ],
-    "_dice": "Una frase por app: en la sección de Rust hablan por turnos."
-  },
-  "gutifinder": {
-    "estado": "en-obra",
-    "progreso": 0.29,
-    "borrador": true,
-    "_progreso": "Por fases del producto (1 a 6; la 0 fue un laboratorio). 0,5 si está hecha y en uso sin publicar, 0,25 en curso, 0 si falta. Fases 1, 2 y 3 hechas (navegador y operaciones, búsqueda, grafo de carpetas); la 4 (organizar con IA) en curso; 5 (almacenamiento) y 6 (paridad con Finder) por hacer. Sin publicar: repo privado y sin releases. Fuente: README y gutiline de gutifinder, 2026-12-09.",
-    "dice": [
-      {
-        "t": "Navegador, búsqueda y grafo de carpetas, hechos. Ahora va por organizar con IA.",
-        "fuente": "fases 1-3 hechas, fase 4 (GF-5) en curso"
-      }
-    ]
-  },
-  "gutimail": {
-    "estado": "empezando",
-    "progreso": 0.04,
-    "borrador": true,
-    "_progreso": "Por fases del producto (F1 a F6; F0 son pruebas de riesgo). 0,5 hecha y sin publicar, 0,25 en curso, 0 si falta. F1 (motor de correo) en curso; F2 a F6 por hacer (F6 es la publicación como código abierto). Repo sin remoto. Fuente: gutiline de gutimail, 2026-12-09.",
-    "dice": [
-      {
-        "t": "Empezando por el motor de correo, la primera de sus seis fases.",
-        "fuente": "GM-2 (F1) en curso"
-      }
-    ]
-  },
-  "gutiaiusage": {
-    "estado": "empezando",
-    "progreso": 0.07,
-    "borrador": true,
-    "_progreso": "Por fases del producto (1 a 7; la 0 son pruebas de viabilidad). 0,5 hecha y sin publicar, 0,25 en curso, 0 si falta. Fase 1 (esqueleto) en curso con 8 de 9 tareas; fase 2 (uso desde logs locales) empezada; 3 a 7 por hacer. Nombre provisional. Fuente: README y gutiline de gutiAIUSAGE, 2026-12-09.",
-    "dice": [
-      {
-        "t": "Cerrando el esqueleto. Lo siguiente es leer el uso de los registros locales.",
-        "fuente": "fase 1 (GUT-19) 8/9; fase 2 (GUT-29) por empezar"
+        "t": "Los investigadores publican noticias y artículos ellos mismos, desde un gestor.",
+        "fuente": "gestor de contenidos de la web (texto de la sección: 'El grupo publica por su cuenta')"
       }
     ]
   }
