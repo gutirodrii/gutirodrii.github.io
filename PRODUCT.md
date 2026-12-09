@@ -45,7 +45,7 @@ Each project also takes the look of "la materia de su mundo": glass for Kurtengl
 Content, in order of weight:
 
 1. Opening: David himself. Real photo, full name, what he does, and his career from 2019 (programming since age 16, self-taught) to today. It carries a discreet hint of what comes below.
-2. RAIL Consulting: co-founder. Engineering consultancy in Sevilla, founded with Mario Pantoja Castro. Give it a lot of weight.
+2. RAIL Consulting: founder. Engineering consultancy in Sevilla that David runs on his own. Give it a lot of weight.
 3. Client work: Kurtenglass (custom CRM/ERP) and CSIC (freelance software developer, Instituto de la Grasa). What can be told about each client is agreed with David case by case.
 4. Research: Universidad Loyola (research grant).
 5. Open-source apps in Rust: gutishell, gutifinder, gutimail and others, each at its real stage.

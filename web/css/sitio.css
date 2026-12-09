@@ -45,7 +45,7 @@ h2 { font-size:clamp(42px,4.6vw,70px); line-height:.92; letter-spacing:-.045em; 
 /* RAIL: la pieza sube un poco por encima de su sección y asoma bajo la apertura */
 #rail { margin-top:-20px; }
 #rail .escena { top:-130px; right:0; width:62%; height:calc(100% + 130px); }
-#rail .ir, #rail .marca { color:var(--rail); }
+#rail .ir { color:var(--rail); }
 /* ── Clientes: dos mundos juntos, el texto debajo de cada uno ── */
 .clientes { padding:150px var(--pad) 0; }
 .clientes > h2 { margin-bottom:8px; }
@@ -54,8 +54,6 @@ h2 { font-size:clamp(42px,4.6vw,70px); line-height:.92; letter-spacing:-.045em; 
 .cliente h3 { margin-top:8px; font-size:clamp(30px,2.8vw,42px); line-height:1; letter-spacing:-.04em; font-weight:700; }
 .cliente .lead { margin-top:14px; max-width:26em; font-size:18px; }
 .cliente .como { max-width:30em; font-size:15.5px; }
-#kurtenglass .marca { color:var(--vidrio); }
-#csic .marca { color:var(--pigmento); }
 
 /* ── Trayectoria: cargos y fechas, de lo más reciente a lo más antiguo, sin escenas ── */
 .trayectoria { padding:170px var(--pad) 0; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2.4fr); column-gap:clamp(32px,4vw,72px); align-items:start; }
@@ -115,8 +113,6 @@ h2 { font-size:clamp(42px,4.6vw,70px); line-height:.92; letter-spacing:-.045em; 
 .bocadillo p span { opacity:0; transition:opacity .18s ease; }
 .bocadillo.habla p span { opacity:1; }
 /* el porcentaje del proyecto, fijo encima de la silueta de la mascota terminada */
-.marca { position:absolute; left:0; top:0; z-index:3; pointer-events:none; font-size:15px; font-weight:500; letter-spacing:-.01em;
-         font-variant-numeric:tabular-nums; white-space:nowrap; }
 @media (max-width:1280px) { .app:has(.demo) { grid-template-columns:minmax(0,1fr) minmax(0,1.9fr); } }
 @media (max-width:1024px) {
   .app:has(.demo) { grid-template-columns:minmax(0,1fr); }

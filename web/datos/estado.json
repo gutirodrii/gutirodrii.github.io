@@ -1,5 +1,5 @@
 {
-  "_nota": "Estado de cada proyecto. 'progreso' va de 0 a 1: 1 es una versión estable y final en producción con la que solo queda mantenimiento mensual. La mascota mide según el progreso y la escena muestra lo que falta como silueta. En 'dice', {p} se cambia por el porcentaje. 'borrador': true hasta que David lo confirme. Aquí solo están los proyectos con mascota en la web (RAIL y clientes); las apps de Código abierto no tienen.",
+  "_nota": "Estado de cada proyecto. 'progreso' va de 0 a 1: 1 es una versión estable y final en producción con la que solo queda mantenimiento mensual. La mascota mide según el progreso y la escena muestra lo que falta como silueta. 'borrador': true hasta que David lo confirme. Aquí solo están los proyectos con mascota en la web (RAIL y clientes); las apps de Código abierto no tienen.",
   "actualizado": "2026-12-09",
   "rail": {
     "estado": "entera",
@@ -36,11 +36,11 @@
     "dice": [
       {
         "t": "Cada pedido sale con sus hojas de corte, su lacado y las compras que necesita.",
-        "fuente": "áreas 'taller: cortes y lacado' y 'compras' del ERP; herramientas hoja_cortes, hoja_lacado y demanda del MCP de Kurtenglass"
+        "fuente": "áreas 'taller: cortes y lacado' y 'compras' del ERP"
       },
       {
         "t": "Dirección ve lo que cuesta de verdad cada expediente.",
-        "fuente": "área 'dirección: costes'; herramientas costes_expediente y costes_resumen"
+        "fuente": "área 'dirección: costes' del ERP"
       }
     ]
   },

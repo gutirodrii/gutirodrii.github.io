@@ -11,7 +11,7 @@ web/                  la web, tal cual se publica
   js/
     principal.js      decide 3D o imagen fija y carga cada escena al acercarse a ella
     escena.js         lo común a todas las escenas: renderer, texturas, puntero, bucle de dibujo
-    vivo.js           lee datos/estado.json: tamaño de la mascota, porcentaje y bocadillos
+    vivo.js           lee datos/estado.json: tamaño de la mascota y bocadillos
     mundos/           una escena por mundo (retrato, rail, kurtenglass, csic)
     apps.js           menú de las apps de código abierto
   datos/estado.json   estado de cada proyecto; lo editan David o el asistente, nunca el diseño

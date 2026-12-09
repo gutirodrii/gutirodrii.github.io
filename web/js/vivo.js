@@ -61,11 +61,6 @@ export function crearVoz({ id, canvas, lado = 'derecha', alto = 18, turno = null
   el.append(texto);
   seccion.append(el);
 
-  // el porcentaje, fijo encima de la silueta: siempre a la vista, hable o no
-  const marca = document.createElement('div');
-  marca.className = 'marca'; marca.hidden = true; marca.setAttribute('aria-hidden', 'true');
-  seccion.append(marca);
-
   // para lectores de pantalla: todas las frases a la vez, sin ciclo
   const leido = document.createElement('p');
   leido.className = 'solo-lector';
@@ -77,9 +72,8 @@ export function crearVoz({ id, canvas, lado = 'derecha', alto = 18, turno = null
   const forzado = params.get('progreso');   // ?progreso=0.2: vista previa
   leerEstado(id).then(p => { if (!p) return; info = p;
     if (forzado != null) p = { ...p, progreso: Number(forzado) };
-    const pc = Math.round((p.progreso ?? 1) * 100) + ' %';
-    frases = (p.dice ?? []).map(f => (typeof f === 'string' ? f : f.t).replaceAll('{p}', pc));
-    if ((p.progreso ?? 1) < 1) { marca.textContent = pc; marca.hidden = false; } leido.textContent = frases.join(' '); });
+    frases = (p.dice ?? []).map(f => (typeof f === 'string' ? f : f.t));
+    leido.textContent = frases.join(' '); });
 
   let activa = false, fase = 'pausa', reloj = 1.1, dura = 0, hablando = 0, siguiente = false;
   new IntersectionObserver(([e]) => {
@@ -111,8 +105,6 @@ export function crearVoz({ id, canvas, lado = 'derecha', alto = 18, turno = null
 
   function cuadro(dt, x, y) {
     if (x != null) {
-      marca.style.transform = `translate3d(${(canvas.offsetLeft + x).toFixed(1)}px, ${(canvas.offsetTop + y).toFixed(1)}px, 0) translate(-50%, -100%)`;
-      if (!marca.hidden) y -= 30;                          // el bocadillo, por encima del porcentaje
       const w = el.offsetWidth, h = el.offsetHeight, S = seccion.clientWidth;
       let px = canvas.offsetLeft + x, py = canvas.offsetTop + y - alto;
       // el bocadillo sale hacia donde hay sitio; la cola siempre apunta a la cabeza
