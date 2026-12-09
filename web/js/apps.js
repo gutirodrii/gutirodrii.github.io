@@ -33,7 +33,7 @@ if (raiz) {
     if (frase) ficha.querySelector('[data-estado]').textContent = typeof frase === 'string' ? frase : frase.t;
     if (e.repo) {
       const a = Object.assign(document.createElement('a'), { className: 'repo', href: e.repo, textContent: 'Ver el código →' });
-      ficha.append(a);
+      ficha.insertBefore(a, ficha.querySelector('.captura'));   // el enlace va antes de la captura, si la hay
     }
   }
 }
