@@ -118,6 +118,12 @@ h2 { font-size:clamp(42px,4.6vw,70px); line-height:.92; letter-spacing:-.045em; 
 
 /* ── Contacto (provisional: falta diseñarlo) ──────────── */
 .contacto { padding:140px var(--pad) 72px; }
+.contacto .invita { max-width:24em; font-size:clamp(20px,1.8vw,26px); line-height:1.3; letter-spacing:-.015em; color:var(--mute); margin-bottom:22px; }
+.contacto .direccion { display:flex; flex-wrap:wrap; align-items:baseline; gap:10px 28px; }
+.contacto .copiar { all:unset; cursor:pointer; font-size:17px; font-weight:500; color:var(--mute); transition:color .2s; }
+.contacto .copiar:hover { color:var(--ink); }
+.contacto .copiar[hidden] { display:none; }
+.contacto .copiar:focus-visible { outline:2px solid var(--ink); outline-offset:4px; border-radius:2px; }
 .contacto .correo { display:inline-block; font-size:clamp(30px,4.2vw,60px); line-height:1; letter-spacing:-.035em; font-weight:700; transition:color .2s; }
 .contacto .correo:hover { color:var(--mute); }
 .contacto nav { margin-top:28px; font-size:17px; color:var(--mute); }

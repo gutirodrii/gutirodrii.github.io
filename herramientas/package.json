@@ -5,7 +5,8 @@
   "description": "Herramientas de desarrollo. Nada de aquí se publica: la web es la carpeta web/ tal cual.",
   "scripts": {
     "servir": "python3 -m http.server 8090 --bind 127.0.0.1 --directory ../web",
-    "escenas": "node escenas.mjs"
+    "escenas": "node escenas.mjs",
+    "iconos": "node iconos.mjs"
   },
   "devDependencies": {
     "playwright": "^1.57.0"

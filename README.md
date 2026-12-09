@@ -63,6 +63,8 @@ cd herramientas && npm run servir      # en una terminal
 cd herramientas && npm run escenas     # en otra
 ```
 
+El favicon (`web/favicon.ico`, `web/assets/favicon-*.png`, `apple-touch-icon.png`) y la imagen para compartir el enlace (`web/assets/compartir.jpg`) se dibujan en HTML con `npm run iconos`, también con el servidor en marcha. Hay que regenerarlos si cambia el nombre, la frase de presentación o la foto.
+
 ## Pasar una sección del laboratorio a la web
 
 1. Copiar la mascota de `disenos/assets/mascota-<id>/` a `web/assets/mascotas/<id>/`, renombrando el `.glb` a `mascota.glb`.
