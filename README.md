@@ -12,7 +12,8 @@ web/                  la web, tal cual se publica
     principal.js      decide 3D o imagen fija y carga cada escena al acercarse a ella
     escena.js         lo común a todas las escenas: renderer, texturas, puntero, bucle de dibujo
     vivo.js           lee datos/estado.json: tamaño de la mascota, porcentaje y bocadillos
-    mundos/           una escena por mundo (retrato, rail, kurtenglass, csic, rust)
+    mundos/           una escena por mundo (retrato, rail, kurtenglass, csic)
+    apps.js           menú de las apps de código abierto
   datos/estado.json   estado de cada proyecto; lo editan David o el asistente, nunca el diseño
   assets/
     escenas/          imagen fija de cada escena, de escritorio y de móvil (la generan las herramientas)
@@ -47,7 +48,7 @@ Cada tipo de cosa tiene su formato, y no van todas en el mismo molde:
 - **RAIL Consulting**: tu empresa. Una pieza 3D grande con el texto encima.
 - **Clientes**: los mundos de cada cliente, de dos en dos, con el texto debajo. La mascota representa al cliente y crece con su proyecto.
 - **Trayectoria**: trabajo y estudios. Solo texto, sin escenas ni mascotas.
-- **Código abierto**: un único banco de trabajo con todas las apps en Rust, cada una en su punto.
+- **Código abierto**: sin mascotas. Un menú con las apps en Rust; cada una enseña qué es, cómo va (de `estado.json`) y su repo cuando sea público. El mockup de cada app entra cuando esté la marca.
 - **Hackathons**: una línea por entrada.
 
 ## Escenas: 3D o imagen fija
