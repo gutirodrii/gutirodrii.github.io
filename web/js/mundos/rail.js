@@ -5,8 +5,10 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { ruta, params, reducido, crearRenderer, cargadorTexturas, materialEscaneado, materialMascota, rutaMascota,
          degradado, cargarCielo, seguirPuntero, alTocar, encuadre, bucle } from '../escena.js';
+import { crearVoz } from '../vivo.js';
 
 export default async function iniciar(canvas) {
+  const voz = crearVoz({ id: 'rail', canvas });              // la mascota cuenta cómo trabaja RAIL
 
   const renderer = crearRenderer(canvas, { exposicion: 0.9 });   // transparente: la pieza flota sobre la página
 
@@ -265,17 +267,17 @@ export default async function iniciar(canvas) {
 
   /* ── Vida: mira al puntero, parpadea, y tira de la palanca si se le toca ── */
   const puntero = seguirPuntero(canvas);
-  alTocar(canvas, camera, () => mascota.raiz, () => tirar());
+  alTocar(canvas, camera, () => mascota.raiz, () => { tirar(); voz.decir(); });
 
   if (params.has('depura')) window.__rail = { mascota, scene, camera, renderer };
   const cab = new THREE.Vector3();
-  let parpadeo = 2.5, giroPieza = 0, obra = 14;
+  let parpadeo = 2.5, giroPieza = 0, habla = 0, obra = 14;
   function vida(dt, t) {
     if (!mascota.raiz) return;
     // respira: el pecho sube y baja muy poco
     mascota.raiz.scale.y = mascota.escala * (1 + Math.sin(t * 1.5) * 0.004);
     // cada cierto tiempo vuelve a la palanca, sin que nadie se lo pida
-    if (!reducido) { obra -= dt; if (obra < 0) { tirar(); obra = 16 + Math.random() * 8; } }
+    if (voz && !reducido) { obra -= dt; if (obra < 0) { tirar(); obra = 16 + Math.random() * 8; } }
     mascota.mixer?.update(dt);
     // hacia dónde mirar: la posición del puntero respecto a su cabeza, en pantalla
     let yaw = 0, pitch = 0, mx = 0, my = 0;
@@ -291,18 +293,20 @@ export default async function iniciar(canvas) {
     const k = 1 - Math.exp(-dt * 5);
     const antes = mascota.giro;
     mascota.giro += (yaw - mascota.giro) * k; mascota.cabeceo += (pitch - mascota.cabeceo) * k;
-    mascota.cabeza.rotation.set(mascota.cabeceo, mascota.giro, 0, 'YXZ');
+    // al hablar asiente un poco con cada golpe de voz
+    const asiente = reducido ? 0 : habla * Math.max(0, Math.sin(t * 8.5)) * 0.045;
+    mascota.cabeza.rotation.set(mascota.cabeceo + asiente, mascota.giro, 0, 'YXZ');
     // el casco llega un instante después que la cabeza
     const inercia = THREE.MathUtils.clamp((mascota.giro - antes) / Math.max(dt, 1e-3) * 0.02, -0.08, 0.08);
     E.set(0, -inercia, inercia * 0.6);
     mascota.casco.quaternion.copy(mascota.cascoBase).multiply(Q.setFromEuler(E));
     // cejas: se levantan mientras tira de la palanca
     const esfuerzo = mascota.tiron?.isRunning() ? Math.sin(Math.PI * mascota.tiron.time / mascota.tiron.getClip().duration) : 0;
-    const cejas = esfuerzo;
+    const cejas = Math.max(esfuerzo, habla * 0.45);           // también las levanta un poco al hablar
     mascota.cejas.forEach((c, i) => { E.set(0, 0, (i ? 1 : -1) * cejas * 0.16); c.quaternion.copy(mascota.cejasBase[i]).multiply(Q.setFromEuler(E)); });
     // parpadeo de las lámparas
     parpadeo -= dt;
-    let luz = 2 + Math.sin(t * 1.7) * 0.15 + esfuerzo * 1.5;
+    let luz = 2 + Math.sin(t * 1.7) * 0.15 + esfuerzo * 1.5 + habla * (0.35 + 0.35 * Math.sin(t * 17));   // los ojos laten mientras habla
     if (parpadeo < 0.13) luz *= 0.08;
     if (parpadeo < 0) parpadeo = 2.8 + Math.random() * 3.5;
     matFondoOjo.color.setScalar(luz * 0.55); matPupila.color.setScalar(luz * 0.6);
@@ -328,6 +332,10 @@ export default async function iniciar(canvas) {
       giroPieza += (objetivo - giroPieza) * (1 - Math.exp(-dt * 2.5));
       pieza.rotation.y = giroPieza;
       renderer.render(scene, camera);
+      if (mascota.casco) {                                       // el bocadillo sale de encima del casco
+        mascota.casco.getWorldPosition(cab); cab.y += 0.2 * MASCOTA.escala; cab.project(camera);
+        habla = voz.cuadro(dt, (cab.x + 1) / 2 * canvas.clientWidth, (1 - cab.y) / 2 * canvas.clientHeight);
+      }
     }
   });
 }

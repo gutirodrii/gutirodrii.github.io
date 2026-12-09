@@ -5,8 +5,10 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { params, reducido, crearRenderer, fondoPagina, cargadorTexturas, materialEscaneado, materialMascota, rutaMascota,
          degradado, cargarCielo, seguirPuntero, alTocar, encuadre, bucle } from '../escena.js';
+import { crearVoz } from '../vivo.js';
 
 export default async function iniciar(canvas) {
+  const voz = crearVoz({ id: 'kurtenglass', canvas });       // la mascota cuenta qué hace el ERP
 
   const renderer = crearRenderer(canvas, { fondo: fondoPagina() });   // opaco y del color de la página: el vidrio necesita algo detrás
 
@@ -329,12 +331,12 @@ export default async function iniciar(canvas) {
 
   /* ── Vida: la pieza gira apenas con el puntero; los reflejos corren por el vidrio ── */
   const puntero = seguirPuntero(canvas);
-  // tocar la mascota: mira la tablet
-  alTocar(canvas, camera, () => mascota.raiz, () => mirarTablet());
+  // tocar la mascota: pasa a la frase siguiente y mira la tablet
+  alTocar(canvas, camera, () => mascota.raiz, () => { voz.decir(); mirarTablet(); });
 
   // cada cierto tiempo baja la vista a la tablet, como quien consulta un pedido, y la pantalla se aviva
   const consulta = { t: -1, dur: 3.4 }, Q = new THREE.Quaternion(), E = new THREE.Euler();
-  let proxima = 9, parpadeo = 2.5;
+  let proxima = 9, parpadeo = 2.5, habla = 0;
   function mirarTablet() { if (!reducido && consulta.t < 0) consulta.t = 0; }
   const suave = x => { x = THREE.MathUtils.clamp(x, 0, 1); return x * x * (3 - 2 * x); };
   const cab = new THREE.Vector3();
@@ -363,13 +365,14 @@ export default async function iniciar(canvas) {
     for (const p of pupilas) { p.position.x += (mx - p.position.x) * ko; p.position.z += (-my - p.position.z) * ko; }
     const k = 1 - Math.exp(-dt * 5);
     mascota.giro += (yaw - mascota.giro) * k; mascota.cabeceo += (pitch - mascota.cabeceo) * k;
-    mascota.cabeza.rotation.set(mascota.cabeceo, mascota.giro, 0, 'YXZ');
-    // cejas: un poco fruncidas mientras lee
-    const cejas = -m * 0.35;
+    const asiente = reducido ? 0 : habla * Math.max(0, Math.sin(t * 8.5)) * 0.045;     // asiente con cada golpe de voz
+    mascota.cabeza.rotation.set(mascota.cabeceo + asiente, mascota.giro, 0, 'YXZ');
+    // cejas: arriba al hablar, un poco fruncidas mientras lee
+    const cejas = habla * 0.45 - m * 0.35;
     mascota.cejas.forEach((c, i) => { E.set(0, 0, (i ? 1 : -1) * cejas * 0.16); c.quaternion.copy(mascota.cejasBase[i]).multiply(Q.setFromEuler(E)); });
     matPantalla.emissiveIntensity = 0.8 + m * 0.5;
     parpadeo -= dt;
-    let luz = 2 + Math.sin(t * 1.7) * 0.15;
+    let luz = 2 + Math.sin(t * 1.7) * 0.15 + habla * (0.35 + 0.35 * Math.sin(t * 17));   // los ojos laten mientras habla
     if (parpadeo < 0.13) luz *= 0.08;
     if (parpadeo < 0) parpadeo = 2.8 + Math.random() * 3.5;
     matFondoOjo.color.setScalar(luz * 0.5); matPupila.color.setScalar(luz * 0.55);
@@ -387,6 +390,10 @@ export default async function iniciar(canvas) {
       pieza.rotation.y = giro;
       vida(dt, t);
       renderer.render(scene, camera);
+      if (mascota.cabeza) {                                      // el bocadillo sale de encima de la cabeza
+        mascota.cabeza.getWorldPosition(cab); cab.y += 0.3 * MASCOTA.escala; cab.project(camera);
+        habla = voz.cuadro(dt, (cab.x + 1) / 2 * canvas.clientWidth, (1 - cab.y) / 2 * canvas.clientHeight);
+      }
     }
   });
 }

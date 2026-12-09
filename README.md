@@ -12,7 +12,10 @@ web/                  la web, tal cual se publica
     principal.js      decide 3D o imagen fija y carga cada escena al acercarse a ella
     escena.js         lo común a todas las escenas: renderer, texturas, puntero, bucle de dibujo
     mundos/           una escena por mundo (retrato, rail, kurtenglass, csic)
+    vivo.js           el bocadillo de cada mascota, con sus frases de datos/frases.json
     apps.js           menú de las apps de código abierto
+    demo-gutishell.js, contacto.js, trayectoria.js   la demo, el botón de copiar y el título que sigue al scroll
+  datos/frases.json   lo que dice cada mascota
   assets/
     escenas/          imagen fija de cada escena, de escritorio y de móvil (la generan las herramientas)
     mascotas/<id>/    mascota.glb y sus texturas horneadas en Blender
@@ -44,7 +47,7 @@ Cada tipo de cosa tiene su formato, y no van todas en el mismo molde:
 
 - **Apertura**: tú, con el retrato en relieve.
 - **RAIL Consulting**: tu empresa. Una pieza 3D grande con el texto encima.
-- **Clientes**: los mundos de cada cliente, de dos en dos, con el texto debajo. La mascota representa al cliente, siempre completa.
+- **Clientes**: los mundos de cada cliente, de dos en dos, con el texto debajo. La mascota representa al cliente, siempre completa, y cuenta en un bocadillo qué hace su proyecto (`web/datos/frases.json`).
 - **Trayectoria**: cargos y estudios con sus fechas, de lo más reciente a lo más antiguo. Sin escenas ni mascotas, y sin repetir la bio de la apertura.
 - **Código abierto**: sin mascotas. Un menú con las apps en Rust; cada una enseña qué es, su demo y el enlace a su repo cuando sea público (un `<a class="repo">` en su ficha). Los iconos salen de `marca/guti/png/` (64, 256 y 512 px, en `web/assets/apps/`). Al lado de cada ficha va una demo de la app hecha en HTML con datos inventados, nunca capturas reales (la de gutishell: `web/js/demo-gutishell.js`).
 - **Hackathons**: una línea por entrada.
